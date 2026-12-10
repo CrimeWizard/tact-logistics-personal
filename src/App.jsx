@@ -25,20 +25,16 @@ const TermsOfUse = lazy(() => import("./pages/TermsOfUse"));
 const PageNotFound = lazy(() => import("./lib/PageNotFound"));
 
 /**
- * Unfinished legal drafts are never exposed on production tactfreight.com.
- * They remain accessible only on controlled non-production review hosts
- * (localhost / *.tact-marketing.pages.dev) or when explicitly enabled for review.
+ * Unfinished legal drafts are NEVER publicly routed on production (tactfreight.com)
+ * or public Cloudflare Preview URLs (*.pages.dev) — noindex is not access control.
+ * Counsel reviews private drafts in docs/website-growth-2027/legal-drafts/, or
+ * locally on localhost when VITE_ENABLE_LEGAL_DRAFTS=true is explicitly enabled.
  */
 function isControlledLegalReviewHost() {
-  if (import.meta.env.VITE_ENABLE_LEGAL_DRAFTS === "true") return true;
+  if (import.meta.env.VITE_ENABLE_LEGAL_DRAFTS !== "true") return false;
   if (typeof window === "undefined") return false;
   const host = window.location.hostname.toLowerCase();
-  return (
-    host === "localhost" ||
-    host === "127.0.0.1" ||
-    host.endsWith(".tact-marketing.pages.dev") ||
-    host.endsWith(".tact-logistics-personal.pages.dev")
-  );
+  return host === "localhost" || host === "127.0.0.1";
 }
 
 function DeferredPage({ children }) {

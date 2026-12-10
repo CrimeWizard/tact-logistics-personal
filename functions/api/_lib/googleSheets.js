@@ -22,11 +22,13 @@ export async function appendRowToSheet(env, token, sheetName, row, fetchImpl = f
 
 export async function getAccessToken(env, fetchImpl = fetch) {
   const targetSheetId = env?.TARGET_GOOGLE_SHEET_ID || env?.GOOGLE_SHEET_ID;
-  if (!targetSheetId || !env?.GOOGLE_SERVICE_ACCOUNT_EMAIL || !env?.GOOGLE_PRIVATE_KEY) {
+  const serviceEmail = env?.TARGET_GOOGLE_SERVICE_ACCOUNT_EMAIL || env?.GOOGLE_SERVICE_ACCOUNT_EMAIL;
+  const privateKey = env?.TARGET_GOOGLE_PRIVATE_KEY || env?.GOOGLE_PRIVATE_KEY;
+  if (!targetSheetId || !serviceEmail || !privateKey) {
     throw new Error("Missing Google Sheets service configuration");
   }
 
-  const jwt = await makeJWT(env);
+  const jwt = await makeJWT(serviceEmail, privateKey);
   const res = await fetchImpl("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -114,11 +116,11 @@ export async function setRowBold(env, token, sheetId, rowIndex, columnCount, bol
   }
 }
 
-async function makeJWT(env) {
+async function makeJWT(serviceEmail, privateKeyPem) {
   const header = { alg: "RS256", typ: "JWT" };
   const now = Math.floor(Date.now() / 1000);
   const payload = {
-    iss: env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+    iss: serviceEmail,
     scope: "https://www.googleapis.com/auth/spreadsheets",
     aud: "https://oauth2.googleapis.com/token",
     exp: now + 3600,
@@ -127,7 +129,7 @@ async function makeJWT(env) {
 
   const enc = (obj) => btoa(JSON.stringify(obj)).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
   const signingInput = `${enc(header)}.${enc(payload)}`;
-  const pem = env.GOOGLE_PRIVATE_KEY.replace(/\\n/g, "\n")
+  const pem = privateKeyPem.replace(/\\n/g, "\n")
     .replace(/-----BEGIN PRIVATE KEY-----/, "")
     .replace(/-----END PRIVATE KEY-----/, "")
     .replace(/\s/g, "");

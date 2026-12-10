@@ -16,11 +16,14 @@ export function isPreviewHost(request) {
 }
 
 /**
- * Enforces strict data isolation on Cloudflare Pages Preview deployments (*.pages.dev).
- * Preview deployments NEVER write to production GOOGLE_SHEET_ID; they require a distinct
- * PREVIEW_GOOGLE_SHEET_ID configured specifically for isolated preview testing.
+ * Enforces strict data & credential isolation on Cloudflare Pages Preview deployments (*.pages.dev).
+ * - Preview deployments NEVER write to production GOOGLE_SHEET_ID; they require a distinct
+ *   PREVIEW_GOOGLE_SHEET_ID configured specifically for isolated preview testing.
+ * - Preview deployments PREFER isolated preview IAM credentials
+ *   (PREVIEW_GOOGLE_SERVICE_ACCOUNT_EMAIL + PREVIEW_GOOGLE_PRIVATE_KEY) that cannot access
+ *   the production spreadsheet. Set PREVIEW_REQUIRE_ISOLATED_CREDENTIALS=true to forbid fallback.
  */
-export function resolveTargetSheetId(request, env = {}) {
+export function resolveGoogleSheetConfig(request, env = {}) {
   if (isPreviewHost(request)) {
     const previewSheet = cleanText(env?.PREVIEW_GOOGLE_SHEET_ID, 200);
     const prodSheet = cleanText(env?.GOOGLE_SHEET_ID, 200);
@@ -32,16 +35,62 @@ export function resolveTargetSheetId(request, env = {}) {
           "Preview environment is isolated from production customer data. Configure a separate PREVIEW_GOOGLE_SHEET_ID to test live spreadsheet submissions.",
       };
     }
-    return { ok: true, sheetId: previewSheet, isPreview: true };
+
+    const previewEmail = cleanText(env?.PREVIEW_GOOGLE_SERVICE_ACCOUNT_EMAIL, 254);
+    const previewKey = typeof env?.PREVIEW_GOOGLE_PRIVATE_KEY === "string" ? env.PREVIEW_GOOGLE_PRIVATE_KEY.trim() : "";
+    const prodEmail = cleanText(env?.GOOGLE_SERVICE_ACCOUNT_EMAIL, 254);
+    const hasIsolatedCreds = Boolean(previewEmail && previewKey && (!prodEmail || previewEmail !== prodEmail));
+    const requireIsolated = cleanText(env?.PREVIEW_REQUIRE_ISOLATED_CREDENTIALS, 10).toLowerCase() === "true";
+
+    if (requireIsolated && !hasIsolatedCreds) {
+      return {
+        ok: false,
+        status: 503,
+        error:
+          "Preview environment requires dedicated PREVIEW_GOOGLE_SERVICE_ACCOUNT_EMAIL and PREVIEW_GOOGLE_PRIVATE_KEY credentials separate from production.",
+      };
+    }
+
+    const email = previewEmail || env?.GOOGLE_SERVICE_ACCOUNT_EMAIL || "";
+    const privateKey = previewKey || env?.GOOGLE_PRIVATE_KEY || "";
+
+    return {
+      ok: true,
+      isPreview: true,
+      sheetId: previewSheet,
+      usingIsolatedCredentials: hasIsolatedCreds,
+      runtimeEnv: {
+        ...env,
+        TARGET_GOOGLE_SHEET_ID: previewSheet,
+        TARGET_GOOGLE_SERVICE_ACCOUNT_EMAIL: email,
+        TARGET_GOOGLE_PRIVATE_KEY: privateKey,
+      },
+    };
   }
 
   const sheetId = cleanText(env?.GOOGLE_SHEET_ID, 200);
-  return { ok: true, sheetId, isPreview: false };
+  return {
+    ok: true,
+    isPreview: false,
+    sheetId,
+    usingIsolatedCredentials: false,
+    runtimeEnv: {
+      ...env,
+      TARGET_GOOGLE_SHEET_ID: sheetId,
+      TARGET_GOOGLE_SERVICE_ACCOUNT_EMAIL: env?.GOOGLE_SERVICE_ACCOUNT_EMAIL || "",
+      TARGET_GOOGLE_PRIVATE_KEY: env?.GOOGLE_PRIVATE_KEY || "",
+    },
+  };
+}
+
+export function resolveTargetSheetId(request, env = {}) {
+  return resolveGoogleSheetConfig(request, env);
 }
 
 export const MAX_BODY_BYTES = 16 * 1024;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 export const RATE_LIMIT_MAX_REQUESTS = 10;
+export const DEDUP_WINDOW_MS = 120 * 1000;
 
 const ALLOWED_SERVICES = new Set([
   "sea_freight",
@@ -60,9 +109,68 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // In-isolate fallback sliding window map. Complements Cloudflare Dashboard WAF Rate Limiting.
 const ipWindowStore = new Map();
+// In-isolate short-window submission deduplication map (prevents double-click/retry duplicates).
+const dedupStore = new Map();
 
 export function resetRateLimitStoreForTests() {
   ipWindowStore.clear();
+  dedupStore.clear();
+}
+
+async function sha256Hex(input) {
+  const bytes = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export async function claimSubmissionDeduplication(
+  endpoint,
+  request,
+  normalizedPayload,
+  submissionId = "",
+  { now = Date.now(), ttlMs = DEDUP_WINDOW_MS } = {}
+) {
+  for (const [k, exp] of dedupStore.entries()) {
+    if (exp <= now) dedupStore.delete(k);
+  }
+
+  const ip =
+    request?.headers?.get("CF-Connecting-IP") ||
+    request?.headers?.get("X-Forwarded-For")?.split(",")[0]?.trim() ||
+    "unknown";
+
+  const keys = [];
+  const cleanId = cleanText(submissionId, 128);
+  if (cleanId) {
+    keys.push(`id:${endpoint}:${cleanId}`);
+  }
+  const contentHash = await sha256Hex(`${endpoint}|${ip}|${JSON.stringify(normalizedPayload)}`);
+  keys.push(`hash:${endpoint}:${contentHash}`);
+
+  for (const key of keys) {
+    const expiresAt = dedupStore.get(key);
+    if (expiresAt && expiresAt > now) {
+      return { duplicate: true, keys };
+    }
+  }
+
+  const expiresAt = now + ttlMs;
+  for (const key of keys) {
+    dedupStore.set(key, expiresAt);
+  }
+
+  if (dedupStore.size > 2000) {
+    const oldestKey = dedupStore.keys().next().value;
+    if (oldestKey) dedupStore.delete(oldestKey);
+  }
+
+  return { duplicate: false, keys };
+}
+
+export function releaseSubmissionDeduplication(keys = []) {
+  for (const key of keys) {
+    dedupStore.delete(key);
+  }
 }
 
 export function getAllowedOrigin(request, env = {}) {
@@ -215,7 +323,11 @@ export async function verifyTurnstileIfConfigured(request, env, token, fetchImpl
 
   const cleanToken = cleanText(token, 2048);
   if (!cleanToken) {
-    return { ok: false, error: "Security verification is required. Please complete the check and try again." };
+    return {
+      ok: false,
+      status: 403,
+      error: "Security verification is required. Please complete the check and try again.",
+    };
   }
 
   const remoteIp = request?.headers?.get("CF-Connecting-IP") || "";
@@ -225,22 +337,42 @@ export async function verifyTurnstileIfConfigured(request, env, token, fetchImpl
     ...(remoteIp ? { remoteip: remoteIp } : {}),
   });
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+
   try {
     const res = await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: formBody,
+      signal: controller.signal,
     });
     if (!res.ok) {
-      return { ok: false, error: "Unable to verify security check. Please try again." };
+      return {
+        ok: false,
+        status: 503,
+        error:
+          "Security verification is temporarily unavailable. Please try again shortly or email operation@tactfreight.com.",
+      };
     }
     const result = await res.json();
     if (!result?.success) {
-      return { ok: false, error: "Security verification failed. Please try again." };
+      return {
+        ok: false,
+        status: 403,
+        error: "Security verification failed or expired. Please complete the check again.",
+      };
     }
     return { ok: true, skipped: false };
   } catch {
-    return { ok: false, error: "Unable to verify security check. Please try again." };
+    return {
+      ok: false,
+      status: 503,
+      error:
+        "Security verification is temporarily unavailable. Please try again shortly or email operation@tactfreight.com.",
+    };
+  } finally {
+    clearTimeout(timer);
   }
 }
 

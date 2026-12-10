@@ -6,6 +6,7 @@ import path from "node:path";
 import { onRequestPost as quotePost, onRequestOptions as quoteOptions } from "../functions/api/submit-quote.js";
 import { onRequestPost as contactPost } from "../functions/api/submit-contact.js";
 import { onRequestPost as careerPost } from "../functions/api/submit-career.js";
+import { onRequest as edgeMiddleware, KNOWN_SPA_ROUTES } from "../functions/_middleware.js";
 import {
   neutralizeSpreadsheetCell,
   resetRateLimitStoreForTests,
@@ -386,7 +387,172 @@ test("Preview hosts (*.pages.dev) are strictly isolated from production GOOGLE_S
     assert.equal(okRes.status, 200);
     assert.ok(writtenUrls.some((u) => u.includes("isolated-preview-sheet-999")));
     assert.ok(!writtenUrls.some((u) => u.includes("prod-sheet-id")));
+
+    // 4. PREVIEW_REQUIRE_ISOLATED_CREDENTIALS=true blocks shared SA and accepts dedicated preview SA
+    resetRateLimitStoreForTests();
+    const strictSharedEnv = {
+      ...isolatedEnv,
+      PREVIEW_REQUIRE_ISOLATED_CREDENTIALS: "true",
+    };
+    const strictBlocked = await quotePost({ request: makePreviewReq(), env: strictSharedEnv });
+    assert.equal(strictBlocked.status, 503);
+
+    const previewCreds = await createEphemeralTestEnv({
+      GOOGLE_SERVICE_ACCOUNT_EMAIL: "preview-only@preview-proj.iam.gserviceaccount.com",
+    });
+    let signedIssuer = "";
+    globalThis.fetch = async (url, init) => {
+      if (String(url).includes("oauth2.googleapis.com/token")) {
+        const params = new URLSearchParams(init.body);
+        const assertion = params.get("assertion") || "";
+        const payload = JSON.parse(Buffer.from(assertion.split(".")[1], "base64url").toString("utf8"));
+        signedIssuer = payload.iss;
+        return new Response(JSON.stringify({ access_token: "preview-token" }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ updates: { updatedRange: "Quotes!A2:K2" } }), { status: 200 });
+    };
+    const strictIsolatedEnv = {
+      ...strictSharedEnv,
+      PREVIEW_GOOGLE_SERVICE_ACCOUNT_EMAIL: previewCreds.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+      PREVIEW_GOOGLE_PRIVATE_KEY: previewCreds.GOOGLE_PRIVATE_KEY,
+    };
+    const strictOk = await quotePost({ request: makePreviewReq(), env: strictIsolatedEnv });
+    assert.equal(strictOk.status, 200);
+    assert.equal(signedIssuer, "preview-only@preview-proj.iam.gserviceaccount.com");
   } finally {
     globalThis.fetch = origFetch;
   }
 });
+
+test("Duplicate submissions are deduplicated without creating duplicate rows and released on error", async () => {
+  resetRateLimitStoreForTests();
+  const env = await createEphemeralTestEnv();
+  let appendCalls = 0;
+  let failAppend = false;
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("oauth2.googleapis.com/token")) {
+      return new Response(JSON.stringify({ access_token: "mock-token" }), { status: 200 });
+    }
+    appendCalls += 1;
+    if (failAppend) {
+      return new Response("upstream error", { status: 500 });
+    }
+    return new Response(JSON.stringify({ updates: { updatedRange: "Quotes!A2:K2" } }), { status: 200 });
+  };
+
+  try {
+    const makeReq = (submissionId) =>
+      new Request("https://tactfreight.com/api/submit-quote", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://tactfreight.com",
+          "CF-Connecting-IP": "198.51.100.77",
+        },
+        body: JSON.stringify({
+          full_name: "Dedup Tester",
+          email: "dedup@example.com",
+          service_type: "air_freight",
+          submission_id: submissionId,
+        }),
+      });
+
+    // 1. Upstream failure releases dedup lock so a legitimate retry succeeds
+    failAppend = true;
+    const failedRes = await quotePost({ request: makeReq("sub-uuid-1"), env });
+    assert.equal(failedRes.status, 500);
+    assert.equal(appendCalls, 1);
+
+    // 2. Retry succeeds and appends 1 row
+    failAppend = false;
+    const okRes = await quotePost({ request: makeReq("sub-uuid-1"), env });
+    assert.equal(okRes.status, 200);
+    assert.equal(appendCalls, 2);
+
+    // 3. Duplicate click with same submission_id or identical payload returns 200 deduplicated with 0 extra Sheets writes
+    const dupRes = await quotePost({ request: makeReq("sub-uuid-1"), env });
+    assert.equal(dupRes.status, 200);
+    const dupJson = await dupRes.json();
+    assert.equal(dupJson.deduplicated, true);
+    assert.equal(appendCalls, 2, "Duplicate submission must NOT append a second row");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("Turnstile returns 403 for invalid challenge and 503 gracefully on upstream outage", async () => {
+  resetRateLimitStoreForTests();
+  const env = await createEphemeralTestEnv({ TURNSTILE_SECRET_KEY: "test-secret" });
+  const origFetch = globalThis.fetch;
+
+  try {
+    const makeReq = (token) =>
+      new Request("https://tactfreight.com/api/submit-contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://tactfreight.com",
+          "CF-Connecting-IP": "198.51.100.88",
+        },
+        body: JSON.stringify({
+          full_name: "Turnstile Tester",
+          email: "ts@example.com",
+          message: "Testing graceful Turnstile error paths.",
+          turnstile_token: token,
+        }),
+      });
+
+    globalThis.fetch = async () => new Response(JSON.stringify({ success: false }), { status: 200 });
+    const invalidRes = await contactPost({ request: makeReq("bad-token"), env });
+    assert.equal(invalidRes.status, 403);
+
+    globalThis.fetch = async () => new Response("service unavailable", { status: 503 });
+    const outageRes = await contactPost({ request: makeReq("valid-looking-token"), env });
+    assert.equal(outageRes.status, 503);
+
+    globalThis.fetch = async () => {
+      throw new Error("network down");
+    };
+    const netRes = await contactPost({ request: makeReq("valid-looking-token"), env });
+    assert.equal(netRes.status, 503);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("Edge _middleware.js returns actual HTTP 404 for unknown/unapproved routes and 200 for valid SPA routes", async () => {
+  const routesConfig = JSON.parse(fs.readFileSync(path.resolve("public/_routes.json"), "utf8"));
+  assert.ok(routesConfig.exclude.includes("/assets/*"), "_routes.json must exclude /assets/*");
+  assert.ok(routesConfig.exclude.includes("/about-us"), "_routes.json must exclude legacy redirects");
+
+  const fakeHtmlNext = async () =>
+    new Response("<!doctype html><html><body>SPA</body></html>", {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "X-Frame-Options": "DENY",
+      },
+    });
+
+  // All 16 known SPA routes return HTTP 200
+  for (const route of KNOWN_SPA_ROUTES) {
+    const res = await edgeMiddleware({
+      request: new Request(`https://tactfreight.com${route}`),
+      next: fakeHtmlNext,
+    });
+    assert.equal(res.status, 200, `Known route ${route} must return 200`);
+  }
+
+  // Unknown routes and unapproved legal draft paths return ACTUAL HTTP 404 + noindex + security headers
+  for (const unknownPath of ["/non-existent-page", "/privacy", "/terms", "/missing-image.png"]) {
+    const res = await edgeMiddleware({
+      request: new Request(`https://tactfreight.com${unknownPath}`),
+      next: fakeHtmlNext,
+    });
+    assert.equal(res.status, 404, `Unknown/unapproved route ${unknownPath} must return actual HTTP 404`);
+    assert.equal(res.headers.get("X-Robots-Tag"), "noindex, nofollow");
+    assert.equal(res.headers.get("X-Frame-Options"), "DENY");
+  }
+});
+

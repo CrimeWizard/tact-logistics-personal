@@ -1,10 +1,12 @@
 import { appendRowToSheet, corsHeaders, getAccessToken } from "./_lib/googleSheets.js";
 import {
   checkRateLimit,
+  claimSubmissionDeduplication,
   isDisallowedCrossOrigin,
   isHoneypotTriggered,
   parseJsonBody,
-  resolveTargetSheetId,
+  releaseSubmissionDeduplication,
+  resolveGoogleSheetConfig,
   validateQuotePayload,
   verifyTurnstileIfConfigured,
 } from "./_lib/security.js";
@@ -50,14 +52,23 @@ export async function onRequestPost(context) {
 
   const turnstile = await verifyTurnstileIfConfigured(request, env, body.turnstile_token);
   if (!turnstile.ok) {
-    return new Response(JSON.stringify({ error: turnstile.error }), { status: 403, headers });
+    return new Response(JSON.stringify({ error: turnstile.error }), {
+      status: turnstile.status || 403,
+      headers,
+    });
   }
 
-  const target = resolveTargetSheetId(request, env);
+  const target = resolveGoogleSheetConfig(request, env);
   if (!target.ok) {
     return new Response(JSON.stringify({ error: target.error }), { status: target.status, headers });
   }
-  const runtimeEnv = { ...env, TARGET_GOOGLE_SHEET_ID: target.sheetId };
+
+  const dedup = await claimSubmissionDeduplication("submit-quote", request, validation.value, body.submission_id);
+  if (dedup.duplicate) {
+    return new Response(JSON.stringify({ success: true, deduplicated: true }), { status: 200, headers });
+  }
+
+  const { runtimeEnv } = target;
 
   try {
     const token = await getAccessToken(runtimeEnv);
@@ -79,12 +90,14 @@ export async function onRequestPost(context) {
 
     const result = await appendRowToSheet(runtimeEnv, token, "Quotes", row);
     if (!result.ok) {
+      releaseSubmissionDeduplication(dedup.keys);
       console.error("[submit-quote] Sheet append failed", { status: result.status });
       return new Response(JSON.stringify({ error: GENERIC_ERROR }), { status: 500, headers });
     }
 
     return new Response(JSON.stringify({ success: true }), { status: 200, headers });
   } catch (err) {
+    releaseSubmissionDeduplication(dedup.keys);
     console.error("[submit-quote] Unexpected error", { code: err?.name || "Error" });
     return new Response(JSON.stringify({ error: GENERIC_ERROR }), { status: 500, headers });
   }

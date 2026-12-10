@@ -49,6 +49,10 @@ export default function Quote() {
   const [error, setError] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
   const topRef = useRef(null);
+  const submittingRef = useRef(false);
+  const submissionIdRef = useRef(
+    typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `q-${Date.now()}`
+  );
 
   useEffect(() => {
     const requested = searchParams.get("service");
@@ -65,6 +69,7 @@ export default function Quote() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     setError(null);
     setFieldErrors({});
 
@@ -79,12 +84,18 @@ export default function Quote() {
       return;
     }
 
+    submittingRef.current = true;
     setSending(true);
     try {
       const res = await fetch("/api/submit-quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, form_type: "quote", turnstile_token: turnstileToken }),
+        body: JSON.stringify({
+          ...form,
+          form_type: "quote",
+          submission_id: submissionIdRef.current,
+          turnstile_token: turnstileToken,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -98,7 +109,10 @@ export default function Quote() {
       setSubmitted(true);
     } catch {
       setError("Something went wrong. Please try again or email us directly at operation@tactfreight.com");
+      setTurnstileToken("");
+      setTurnstileResetKey((k) => k + 1);
     } finally {
+      submittingRef.current = false;
       setSending(false);
     }
   };

@@ -119,6 +119,10 @@ export default function Careers() {
   const [error, setError] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
   const formCardRef = useRef(null);
+  const submittingRef = useRef(false);
+  const submissionIdRef = useRef(
+    typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `a-${Date.now()}`
+  );
 
   useEffect(() => {
     if (submitted && formCardRef.current) {
@@ -129,6 +133,8 @@ export default function Careers() {
   const openApplication = (job) => {
     setApplyingTo(job);
     setForm({ ...EMPTY_FORM, position: job.title });
+    submissionIdRef.current =
+      typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `a-${Date.now()}`;
     setSubmitted(false);
     setError(null);
     setFieldErrors({});
@@ -137,6 +143,7 @@ export default function Careers() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     setError(null);
 
     const localErrors = {};
@@ -154,12 +161,18 @@ export default function Careers() {
     }
 
     setFieldErrors({});
+    submittingRef.current = true;
     setSending(true);
     try {
       const res = await fetch("/api/submit-career", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, form_type: "career_application", turnstile_token: turnstileToken }),
+        body: JSON.stringify({
+          ...form,
+          form_type: "career_application",
+          submission_id: submissionIdRef.current,
+          turnstile_token: turnstileToken,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -173,7 +186,10 @@ export default function Careers() {
       setSubmitted(true);
     } catch {
       setError("Something went wrong. Please email your CV to operation@tactfreight.com");
+      setTurnstileToken("");
+      setTurnstileResetKey((k) => k + 1);
     } finally {
+      submittingRef.current = false;
       setSending(false);
     }
   };

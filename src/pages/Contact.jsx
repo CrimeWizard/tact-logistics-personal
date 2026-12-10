@@ -58,6 +58,10 @@ export default function Contact() {
   const [error, setError] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
   const formRef = useRef(null);
+  const submittingRef = useRef(false);
+  const submissionIdRef = useRef(
+    typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `c-${Date.now()}`
+  );
 
   useEffect(() => {
     if (submitted && formRef.current) {
@@ -67,6 +71,7 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     setError(null);
     setFieldErrors({});
 
@@ -75,12 +80,17 @@ export default function Contact() {
       return;
     }
 
+    submittingRef.current = true;
     setSending(true);
     try {
       const res = await fetch("/api/submit-contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, turnstile_token: turnstileToken }),
+        body: JSON.stringify({
+          ...form,
+          submission_id: submissionIdRef.current,
+          turnstile_token: turnstileToken,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -94,7 +104,10 @@ export default function Contact() {
       setSubmitted(true);
     } catch {
       setError("Something went wrong. Please email us at operation@tactfreight.com");
+      setTurnstileToken("");
+      setTurnstileResetKey((k) => k + 1);
     } finally {
+      submittingRef.current = false;
       setSending(false);
     }
   };
