@@ -2,37 +2,40 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, ArrowRight, Globe, Linkedin, Facebook } from "lucide-react";
 import { WHATSAPP_URL, WhatsAppIcon } from "../shared/WhatsAppButton";
+import { trackEvent } from "../../lib/analytics";
 
 const footerServices = [
-  { label: "Sea Freight",       path: "/services/sea-freight" },
-  { label: "Air Freight",       path: "/services/air-freight" },
-  { label: "Inland Transport",  path: "/services/inland-transport" },
+  { label: "Sea Freight", path: "/services/sea-freight" },
+  { label: "Air Freight", path: "/services/air-freight" },
+  { label: "Inland Transport", path: "/services/inland-transport" },
   { label: "Customs Clearance", path: "/services/customs-clearance" },
-  { label: "Warehousing",       path: "/services/warehousing" },
+  { label: "Warehousing", path: "/services/warehousing" },
   { label: "Project Logistics", path: "/services/project-logistics" },
-  { label: "RoRo Services",     path: "/services/roro" },
-  { label: "Consultancy",       path: "/services/consultancy" },
+  { label: "RoRo Services", path: "/services/roro" },
+  { label: "Consultancy", path: "/services/consultancy" },
 ];
 
 const footerCompany = [
-  { label: "About Us",       path: "/about" },
+  { label: "About Us", path: "/about" },
   { label: "Why Us & Industries", path: "/why-us" },
-  { label: "Partners & Clients",  path: "/company" },
-  { label: "Request a Quote",     path: "/quote" },
-  { label: "Contact Us",     path: "/contact" },
-  { label: "Careers",        path: "/careers" },
+  { label: "Partners & Clients", path: "/company" },
+  { label: "Request a Quote", path: "/quote" },
+  { label: "Contact Us", path: "/contact" },
+  { label: "Careers", path: "/careers" },
+  { label: "Privacy Notice (Draft)", path: "/privacy" },
+  { label: "Terms of Use (Draft)", path: "/terms" },
 ];
 
 const accreditationLogos = [
   {
     label: "IATA Accredited",
-    src: "/company-logos/IATA/IATA_idhsFWZqbC_1.png",
-    className: "h-9 sm:h-10",
+    src: "/company-logos/IATA/IATA_idhsFWZqbC_2.svg",
+    className: "h-7 sm:h-8",
   },
   {
     label: "FIATA Member",
-    src: "/company-logos/FIATA_International_Federation_of_Freight_Forwarders_Associations/FIATA_International_Federation_of_Freight_Forwarders_Associations_idIlc3RIIl_0.png",
-    className: "h-9 sm:h-10",
+    src: "/company-logos/FIATA_International_Federation_of_Freight_Forwarders_Associations/FIATA_International_Federation_of_Freight_Forwarders_Associations_idIlc3RIIl_1.svg",
+    className: "h-8 sm:h-9",
   },
   {
     label: "DF Alliance",
@@ -50,23 +53,25 @@ export default function Footer() {
 
   return (
     <footer className="bg-[hsl(218,62%,8%)] text-white relative overflow-hidden">
-
       {/* Decorative grid */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-        backgroundSize: "40px 40px",
-      }} />
+      <div
+        className="absolute inset-0 opacity-[0.03]"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+        }}
+      />
 
       {/* Top accent line */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent" aria-hidden="true" />
 
-      {/* Glow orbs */}
-      <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-accent/6 rounded-full blur-[150px] pointer-events-none" />
+      {/* Glow orb */}
+      <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-accent/10 rounded-full blur-[150px] pointer-events-none" aria-hidden="true" />
 
-      {/* ── Main grid ─────────────────────────────────────────── */}
       <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-12 mb-14">
-
           {/* Brand */}
           <div>
             <Link to="/" className="inline-flex items-center gap-3 mb-6 group">
@@ -75,28 +80,56 @@ export default function Footer() {
               </div>
               <div>
                 <div className="text-lg font-bold text-white">Tact Freight</div>
-                <div className="text-[10px] uppercase tracking-[0.22em] text-white/55 font-medium">
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/75 font-medium">
                   Global Freight Forwarding
                 </div>
               </div>
             </Link>
 
-            <p className="text-[15px] text-white/72 leading-relaxed mb-8 max-w-sm">
+            <p className="text-[15px] text-white/80 leading-relaxed mb-8 max-w-sm">
               A reputation-driven freight forwarder headquartered in Cairo, Egypt — connecting businesses to global markets with reliability, transparency, and speed.
             </p>
 
             <div className="space-y-3.5">
               {[
-                { icon: MapPin, text: "29 Ahmad Kassem Gouda St., Nasr City, Cairo", href: "https://maps.google.com" },
-                { icon: Phone, text: "(202) 4042643", href: "tel:20240426430" },
-                { icon: Mail,  text: "operation@tactfreight.com", href: "mailto:operation@tactfreight.com" },
-                { icon: Globe, text: "www.tactfreight.com", href: "https://www.tactfreight.com" },
-              ].map(({ icon: Icon, text, href }) => (
-                <a key={text} href={href} className="flex items-start gap-3 group">
-                  <div className="w-7 h-7 rounded-lg bg-white/5 group-hover:bg-accent/20 flex items-center justify-center flex-shrink-0 transition-colors mt-0.5">
-                    <Icon className="w-3.5 h-3.5 text-accent" />
+                {
+                  icon: MapPin,
+                  text: "29 Ahmad Kassem Gouda St., Nasr City, Cairo",
+                  href: "https://maps.google.com/?q=29+Ahmad+Kassem+Gouda+St+Nasr+City+Cairo+Egypt",
+                  external: true,
+                },
+                {
+                  icon: Phone,
+                  text: "(202) 4042643",
+                  href: "tel:20240426430",
+                  onClick: () => trackEvent("phone_click", { location: "footer" }),
+                },
+                {
+                  icon: Mail,
+                  text: "operation@tactfreight.com",
+                  href: "mailto:operation@tactfreight.com",
+                  onClick: () => trackEvent("email_click", { location: "footer" }),
+                },
+                {
+                  icon: Globe,
+                  text: "tactfreight.com",
+                  href: "https://tactfreight.com",
+                },
+              ].map(({ icon: Icon, text, href, external, onClick }) => (
+                <a
+                  key={text}
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  onClick={onClick}
+                  className="flex items-start gap-3 group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-white/10 group-hover:bg-accent/25 flex items-center justify-center flex-shrink-0 transition-colors mt-0.5">
+                    <Icon className="w-3.5 h-3.5 text-red-300" aria-hidden="true" />
                   </div>
-                  <span className="text-[14px] text-white/72 group-hover:text-white transition-colors leading-snug pt-0.5">{text}</span>
+                  <span className="text-[14px] text-white/80 group-hover:text-white transition-colors leading-snug pt-0.5">
+                    {text}
+                  </span>
                 </a>
               ))}
             </div>
@@ -104,18 +137,18 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent/75 mb-5 flex items-center gap-2">
-              <span className="w-3 h-px bg-accent/40" />
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-5 flex items-center gap-2">
+              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
               Services
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {footerServices.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="group flex items-center gap-2 text-[15px] text-white/72 hover:text-white transition-colors"
+                    className="group flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors"
                   >
-                    <span className="w-1 h-1 rounded-full bg-accent/30 group-hover:bg-accent transition-colors flex-shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-red-300/60 group-hover:bg-accent transition-colors flex-shrink-0" aria-hidden="true" />
                     {link.label}
                   </Link>
                 </li>
@@ -125,18 +158,18 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent/75 mb-5 flex items-center gap-2">
-              <span className="w-3 h-px bg-accent/40" />
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-5 flex items-center gap-2">
+              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
               Company
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {footerCompany.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="group flex items-center gap-2 text-[15px] text-white/72 hover:text-white transition-colors"
+                    className="group flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors"
                   >
-                    <span className="w-1 h-1 rounded-full bg-accent/30 group-hover:bg-accent transition-colors flex-shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-red-300/60 group-hover:bg-accent transition-colors flex-shrink-0" aria-hidden="true" />
                     {link.label}
                   </Link>
                 </li>
@@ -146,91 +179,93 @@ export default function Footer() {
 
           {/* Connect */}
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent/75 mb-5 flex items-center gap-2">
-              <span className="w-3 h-px bg-accent/40" />
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-5 flex items-center gap-2">
+              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
               Contact Channels
-            </h4>
+            </h2>
             <div className="space-y-2.5 mb-8">
               {[
                 { label: "Email Us", href: "mailto:operation@tactfreight.com" },
                 { label: "Call Our Team", href: "tel:20240426430" },
-                { label: "Visit Website", href: "https://www.tactfreight.com" },
+                { label: "Client Portal", href: "https://app.tactfreight.com/login", external: true },
               ].map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
-                  className="group flex items-center gap-2 text-[15px] text-white/72 hover:text-white transition-colors"
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  className="group flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors"
                 >
-                  <span className="w-1 h-1 rounded-full bg-accent/30 group-hover:bg-accent transition-colors flex-shrink-0" />
+                  <span className="w-1 h-1 rounded-full bg-red-300/60 group-hover:bg-accent transition-colors flex-shrink-0" aria-hidden="true" />
                   {item.label}
                 </a>
               ))}
             </div>
 
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent/75 mb-4 flex items-center gap-2">
-              <span className="w-3 h-px bg-accent/40" />
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-4 flex items-center gap-2">
+              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
               Social
-            </h4>
+            </h2>
             <div className="flex flex-col gap-3 mb-8">
               {socialLinks.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={label}
-                  className="group inline-flex items-center gap-3 rounded-xl border border-white/12 bg-white/6 px-4 py-3 text-white/80 transition-colors hover:border-accent/40 hover:bg-accent/15 hover:text-white"
+                  className="group inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-white/90 transition-colors hover:border-accent/50 hover:bg-accent/20 hover:text-white"
                 >
                   <span
                     className={`flex h-10 w-10 items-center justify-center rounded-lg text-white group-hover:scale-105 transition-transform ${
                       label === "LinkedIn" ? "bg-[#0A66C2]" : label === "Facebook" ? "bg-[#1877F2]" : "bg-[#25D366]"
                     }`}
                   >
-                    <Icon className="relative h-5 w-5" />
+                    <Icon className="relative h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="text-[15px] font-medium">{label}</span>
                 </a>
               ))}
             </div>
 
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent/75 mb-4 flex items-center gap-2">
-              <span className="w-3 h-px bg-accent/40" />
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-4 flex items-center gap-2">
+              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
               Quick Links
-            </h4>
+            </h2>
             <div className="space-y-2">
-              <Link to="/quote" className="flex items-center gap-2 text-[15px] text-white/72 hover:text-accent transition-colors group">
-                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+              <Link to="/quote" className="flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors group">
+                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 Request a Quote
               </Link>
-              <Link to="/contact" className="flex items-center gap-2 text-[15px] text-white/72 hover:text-accent transition-colors group">
-                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+              <Link to="/contact" className="flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors group">
+                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 Contact Our Team
               </Link>
             </div>
           </div>
         </div>
 
-        {/* ── Bottom bar ──────────────────────────────────────── */}
-        <div className="border-t border-white/8 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-[13px] text-white/45">
+        {/* Bottom bar */}
+        <div className="border-t border-white/10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-[13px] text-white/75">
             © {new Date().getFullYear()} Tact Freight. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             {accreditationLogos.map((item) => (
               <span
                 key={item.label}
-                className="inline-flex h-12 items-center justify-center rounded-lg border border-white/10 bg-white px-3 shadow-sm"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-white/15 bg-white px-3 shadow-sm"
                 title={item.label}
               >
                 <img
                   src={item.src}
                   alt={item.label}
                   className={`${item.className} max-w-[140px] object-contain`}
-                  loading="lazy"
+                  decoding="async"
                 />
               </span>
             ))}
-            <span className="text-[12px] px-2.5 py-1 rounded-md border border-white/10 text-white/55 font-medium">
+            <span className="text-[12px] px-2.5 py-1 rounded-md border border-white/15 text-white/80 font-medium">
               Cairo, Egypt
             </span>
           </div>

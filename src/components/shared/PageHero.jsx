@@ -6,89 +6,58 @@ import { ChevronRight, Home } from "lucide-react";
 export default function PageHero({ title, subtitle, image, breadcrumb = null }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
 
   return (
-    <section ref={ref} className="relative h-[400px] md:h-[480px] overflow-hidden bg-primary flex items-end">
-      {/* Parallax background */}
+    <section ref={ref} className="relative h-[380px] md:h-[460px] overflow-hidden bg-primary flex items-end">
       {image && (
         <motion.img
           style={{ y: imgY }}
           src={image}
-          alt={title}
+          alt=""
+          aria-hidden="true"
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover opacity-[0.48] scale-110"
+          className="absolute inset-0 w-full h-full object-cover opacity-50 scale-105"
         />
       )}
 
-      {/* Layered gradients */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/[0.5] via-black/[0.22] to-black/[0.04]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/[0.18] via-transparent to-transparent" />
-      <div className="absolute inset-0 bg-primary/[0.06]" />
+      {/* Layered dark gradients guaranteeing high text contrast */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
 
       {/* Accent glow */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[100px] pointer-events-none" />
-
-      {/* Grid */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-          backgroundSize: "50px 50px",
-        }}
-      />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[100px] pointer-events-none" aria-hidden="true" />
 
       {/* Vertical accent bar */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-accent to-transparent opacity-60" />
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-accent to-transparent opacity-70" aria-hidden="true" />
 
-      <motion.div style={{ y: textY, opacity }} className="relative z-10 max-w-7xl mx-auto px-6 w-full pb-14">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full pb-12 md:pb-14">
         {/* Breadcrumb */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="flex items-center gap-1.5 text-white/62 text-xs mb-4"
-        >
-          <Link to="/" className="hover:text-white/70 transition-colors flex items-center gap-1">
-            <Home className="w-3 h-3" />
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-white/85 text-xs mb-4">
+          <Link to="/" className="hover:text-white transition-colors inline-flex items-center gap-1 underline-offset-4 hover:underline">
+            <Home className="w-3 h-3" aria-hidden="true" />
             Home
           </Link>
-          <ChevronRight className="w-3 h-3" />
-          <span className="text-white/70">{breadcrumb ?? title}</span>
-        </motion.div>
+          <ChevronRight className="w-3 h-3 text-white/70" aria-hidden="true" />
+          <span className="text-white font-medium" aria-current="page">
+            {breadcrumb ?? title}
+          </span>
+        </nav>
 
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.5 }}
-          className="w-10 h-1 bg-accent rounded-full mb-5 origin-left"
-        />
+        <div className="w-10 h-1 bg-accent rounded-full mb-5" aria-hidden="true" />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.05 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.55)]"
-        >
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.55)]">
           {title}
-        </motion.h1>
+        </h1>
 
         {subtitle && (
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.18 }}
-            className="mt-4 max-w-xl text-lg text-white/95 drop-shadow-[0_3px_14px_rgba(0,0,0,0.5)]"
-          >
+          <p className="mt-4 max-w-xl text-lg text-white/95 drop-shadow-[0_3px_14px_rgba(0,0,0,0.5)]">
             {subtitle}
-          </motion.p>
+          </p>
         )}
-      </motion.div>
+      </div>
     </section>
   );
 }

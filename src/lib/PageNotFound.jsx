@@ -1,21 +1,41 @@
-import { useNavigate } from 'react-router-dom';
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Home } from "lucide-react";
 
 export default function PageNotFound() {
-  const navigate = useNavigate();
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50">
-      <div className="max-w-md w-full text-center space-y-6">
-        <h1 className="text-7xl font-light text-slate-300">404</h1>
-        <div className="h-0.5 w-16 bg-slate-200 mx-auto"></div>
-        <h2 className="text-2xl font-medium text-slate-800">Page Not Found</h2>
-        <p className="text-slate-500">The page you're looking for doesn't exist.</p>
-        <button
-          onClick={() => navigate('/')}
-          className="inline-flex items-center px-5 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
-        >
-          ← Go Home
-        </button>
+    <section className="py-24 md:py-32 bg-background">
+      <div className="max-w-xl mx-auto px-6 text-center space-y-6">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">Error 404</p>
+        <h1 className="text-4xl md:text-5xl font-bold text-primary tracking-tight">
+          Page Not Found
+        </h1>
+        <p className="text-base text-muted-foreground leading-relaxed">
+          The page you are looking for may have been moved or does not exist. You can return to the homepage, explore our logistics services, or request a freight quote directly.
+        </p>
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
+          >
+            <Home className="w-4 h-4" aria-hidden="true" />
+            Back to Home
+          </Link>
+          <Link
+            to="/services"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-primary hover:bg-muted transition-colors"
+          >
+            View Services
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+          <Link
+            to="/quote"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-primary hover:bg-muted transition-colors"
+          >
+            Request a Quote
+          </Link>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

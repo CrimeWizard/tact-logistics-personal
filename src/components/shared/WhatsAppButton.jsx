@@ -1,6 +1,9 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
+import { trackEvent } from "../../lib/analytics";
 
 const WHATSAPP_URL = "https://wa.me/201278665661";
+const MOBILE_FORM_ROUTES = new Set(["/quote", "/contact", "/careers"]);
 
 function WhatsAppIcon({ className = "" }) {
   return (
@@ -16,15 +19,22 @@ function WhatsAppIcon({ className = "" }) {
 }
 
 export default function WhatsAppButton() {
+  const { pathname } = useLocation();
+  const normalized = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  const hideOnMobileForm = MOBILE_FORM_ROUTES.has(normalized);
+
   return (
     <a
       href={WHATSAPP_URL}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       aria-label="Chat with Tact Freight on WhatsApp"
-      className="fixed bottom-5 right-5 z-[60] inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_-16px_rgba(37,211,102,0.9)] transition-transform duration-200 hover:scale-105 hover:bg-[#20ba59] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+      onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
+      className={`${
+        hideOnMobileForm ? "hidden sm:inline-flex" : "inline-flex"
+      } fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#1f9d50] text-white shadow-[0_14px_32px_-12px_rgba(31,157,80,0.85)] transition-transform duration-200 hover:scale-105 hover:bg-[#198744] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f9d50] focus-visible:ring-offset-2`}
     >
-      <WhatsAppIcon className="h-7 w-7" />
+      <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
     </a>
   );
 }

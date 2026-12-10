@@ -19,7 +19,8 @@
     --secondary: 0 0% 94%;
     --secondary-foreground: 0 0% 15%;
     --muted: 0 0% 93%;
-    --muted-foreground: 0 0% 45%;
+    /* Darkened from 45% to 35% to exceed WCAG 2.2 AA (>= 6.5:1 on #f7f7f7 and #ffffff) */
+    --muted-foreground: 0 0% 35%;
     /* Bold red accent */
     --accent: 0 77% 49%;
     --accent-foreground: 0 0% 100%;
@@ -58,7 +59,7 @@
     --secondary: 0 0% 94%;
     --secondary-foreground: 0 0% 15%;
     --muted: 0 0% 93%;
-    --muted-foreground: 0 0% 45%;
+    --muted-foreground: 0 0% 35%;
     --accent: 0 77% 49%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
@@ -81,6 +82,15 @@
   }
   ::selection {
     @apply bg-accent/25 text-primary;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

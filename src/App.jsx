@@ -1,32 +1,32 @@
 import React, { Suspense, lazy } from "react";
-import { Toaster } from "@/components/ui/toaster"
-import { QueryClientProvider } from '@tanstack/react-query'
-import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-const PageNotFound = lazy(() => import('./lib/PageNotFound'));
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 
-import Layout from './components/layout/Layout';
+import Layout from "./components/layout/Layout";
+import Home from "./pages/Home";
 
-import Home from './pages/Home';
-const About = lazy(() => import('./pages/About'));
-const Services = lazy(() => import('./pages/Services'));
-const SeaFreight = lazy(() => import('./pages/services/SeaFreight'));
-const AirFreight = lazy(() => import('./pages/services/AirFreight'));
-const InlandTransport = lazy(() => import('./pages/services/InlandTransport'));
-const CustomsClearance = lazy(() => import('./pages/services/CustomsClearance'));
-const WarehousingPage = lazy(() => import('./pages/services/Warehousing'));
-const ProjectLogistics = lazy(() => import('./pages/services/ProjectLogistics'));
-const RoRo = lazy(() => import('./pages/services/RoRo'));
-const Consultancy = lazy(() => import('./pages/services/Consultancy'));
-const WhyAndIndustries = lazy(() => import('./pages/WhyAndIndustries'));
-const Company = lazy(() => import('./pages/Company'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Quote = lazy(() => import('./pages/Quote'));
-const Careers = lazy(() => import('./pages/Careers'));
+const About = lazy(() => import("./pages/About"));
+const Services = lazy(() => import("./pages/Services"));
+const SeaFreight = lazy(() => import("./pages/services/SeaFreight"));
+const AirFreight = lazy(() => import("./pages/services/AirFreight"));
+const InlandTransport = lazy(() => import("./pages/services/InlandTransport"));
+const CustomsClearance = lazy(() => import("./pages/services/CustomsClearance"));
+const WarehousingPage = lazy(() => import("./pages/services/Warehousing"));
+const ProjectLogistics = lazy(() => import("./pages/services/ProjectLogistics"));
+const RoRo = lazy(() => import("./pages/services/RoRo"));
+const Consultancy = lazy(() => import("./pages/services/Consultancy"));
+const WhyAndIndustries = lazy(() => import("./pages/WhyAndIndustries"));
+const Company = lazy(() => import("./pages/Company"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Quote = lazy(() => import("./pages/Quote"));
+const Careers = lazy(() => import("./pages/Careers"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfUse = lazy(() => import("./pages/TermsOfUse"));
+const PageNotFound = lazy(() => import("./lib/PageNotFound"));
 
 function DeferredPage({ children }) {
   return (
-    <Suspense fallback={<div className="min-h-[40vh] bg-background" />}>
+    <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
       {children}
     </Suspense>
   );
@@ -34,7 +34,7 @@ function DeferredPage({ children }) {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClientInstance}>
+    <MotionConfig reducedMotion="user">
       <Router>
         <Routes>
           <Route element={<Layout />}>
@@ -54,13 +54,14 @@ function App() {
             <Route path="/contact" element={<DeferredPage><Contact /></DeferredPage>} />
             <Route path="/quote" element={<DeferredPage><Quote /></DeferredPage>} />
             <Route path="/careers" element={<DeferredPage><Careers /></DeferredPage>} />
+            <Route path="/privacy" element={<DeferredPage><PrivacyPolicy /></DeferredPage>} />
+            <Route path="/terms" element={<DeferredPage><TermsOfUse /></DeferredPage>} />
+            <Route path="*" element={<DeferredPage><PageNotFound /></DeferredPage>} />
           </Route>
-          <Route path="*" element={<DeferredPage><PageNotFound /></DeferredPage>} />
         </Routes>
       </Router>
-      <Toaster />
-    </QueryClientProvider>
-  )
+    </MotionConfig>
+  );
 }
 
-export default App
+export default App;

@@ -1,13 +1,14 @@
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import PageHero from "../../components/shared/PageHero";
 import SectionHeading from "../../components/shared/SectionHeading";
 import CTASection from "../../components/home/CTASection";
 
-const HERO_IMG = "/service-images/sea-freight-hero.jpg";
-const STRIP_IMG = "/service-images/sea-freight-strip.jpg";
+const HERO_IMG = "/service-images/optimized/sea-freight-hero.webp";
+const STRIP_IMG = "/service-images/optimized/sea-freight-strip.webp";
 const EXTRA_IMGS = [
-  "/service-images/sea-freight-gallery-1.jpg",
+  "/service-images/optimized/sea-freight-gallery-1.webp",
   "/service-images/sea-freight-gallery-2.jpg",
 ];
 
@@ -15,70 +16,79 @@ const features = [
   { title: "Full Container Load (FCL)", desc: "Dedicated containers for your cargo with door-to-door service, available in 20', 40', and 40'HC configurations." },
   { title: "Less than Container Load (LCL)", desc: "Cost-effective consolidation for smaller shipments, combining your cargo with others to maximize efficiency." },
   { title: "Oversized Cargo", desc: "Specialized handling for out-of-gauge cargo including flat-rack, open-top, and breakbulk solutions." },
-  { title: "Schedule Reliability", desc: "Leveraging partnerships with 13+ major shipping lines to ensure optimal sailing schedules and transit times." },
-  { title: "Cargo Insurance", desc: "Comprehensive marine cargo insurance options to protect your goods throughout the entire journey." },
-  { title: "Global Coverage", desc: "Direct services to all major ports worldwide across Africa, Europe, Asia, Middle East, and the Americas." },
+  { title: "Schedule Reliability", desc: "Leveraging partnerships with leading global shipping lines to coordinate reliable sailing schedules and transit options." },
+  { title: "Cargo Insurance", desc: "Marine cargo insurance options available to help protect your goods throughout transit." },
+  { title: "Global Coverage", desc: "Ocean freight services connecting Egypt with major ports across Africa, Europe, Asia, the Middle East, and the Americas." },
 ];
 
 export default function SeaFreight() {
-  const videoRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: videoRef, offset: ["start end", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1.03, 1.0]);
-
   return (
     <>
-      <PageHero title="Sea Freight" subtitle="FCL, LCL & oversized cargo across all major global lanes." image={HERO_IMG} />
+      <PageHero title="Sea Freight" subtitle="FCL, LCL & oversized cargo across major global trade lanes." image={HERO_IMG} />
 
-      {/* Features grid */}
-      <section className="py-28 bg-background">
+      <section className="py-24 md:py-28 bg-background">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading label="Sea Freight Solutions" title="Ocean Cargo Services" description="Our sea freight services cover every type of maritime shipping need, backed by partnerships with the world's leading container lines." />
+          <SectionHeading
+            label="Sea Freight Solutions"
+            title="Ocean Cargo Services"
+            description="Our sea freight services cover containerized and specialized maritime shipping, backed by relationships with leading global carriers."
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f, i) => (
-              <motion.div
+            {features.map((f) => (
+              <div
                 key={f.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07, duration: 0.5 }}
-                whileHover={{ y: -5, boxShadow: "0 20px 40px rgba(0,0,0,0.07)" }}
-                className="bg-card border border-border/50 rounded-xl p-6 cursor-default transition-shadow"
+                className="bg-card border border-border rounded-xl p-6 hover:shadow-md transition-shadow"
               >
-                <motion.div initial={{ width: 0 }} whileInView={{ width: 32 }} viewport={{ once: true }} transition={{ delay: i * 0.07 + 0.2 }} className="h-px bg-accent mb-5" />
+                <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
                 <h3 className="font-semibold text-primary mb-2">{f.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-              </motion.div>
+              </div>
             ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link
+              to="/quote?service=sea_freight"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent hover:bg-accent/90 px-7 py-3.5 text-sm font-semibold text-white transition-colors"
+            >
+              Request a Sea Freight Quote <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Photo strip */}
-      <section ref={videoRef} className="relative h-[440px] overflow-hidden">
-        <motion.img
-          style={{ scale }}
+      <section className="relative h-[400px] overflow-hidden bg-primary">
+        <img
           src={STRIP_IMG}
           alt="Sea freight port operations"
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-primary/64" />
+        <div className="absolute inset-0 bg-primary/70" />
         <div className="relative z-10 h-full flex items-center justify-center text-center px-6">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-            <p className="text-accent text-xs font-bold uppercase tracking-[0.25em] mb-4">Port Operations</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white">Moving Millions of Tonnes — Every Year</h2>
-            <p className="mt-4 text-white/70 text-lg max-w-lg mx-auto">Real-time port coordination at Alexandria, Port Said, Damietta & Suez.</p>
-          </motion.div>
+          <div>
+            <p className="text-red-300 text-xs font-bold uppercase tracking-[0.25em] mb-4">Port Operations</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-white">Dependable Ocean Freight Coordination</h2>
+            <p className="mt-4 text-white/85 text-lg max-w-lg mx-auto">
+              Port coordination across Alexandria, Port Said, Damietta, and Suez.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Photo gallery */}
       <section className="py-16 bg-background">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {EXTRA_IMGS.map((src, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="rounded-xl overflow-hidden h-52 group">
-                <motion.img src={src} alt="Sea freight operations" className="w-full h-full object-cover" whileHover={{ scale: 1.06 }} transition={{ duration: 0.6 }} />
-              </motion.div>
+              <div key={i} className="rounded-xl overflow-hidden h-52">
+                <img
+                  src={src}
+                  alt={i === 0 ? "Container terminal operations" : "Ocean freight vessel loading"}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             ))}
           </div>
         </div>
