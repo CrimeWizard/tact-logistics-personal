@@ -127,7 +127,8 @@ export default function Navbar() {
                     aria-haspopup="menu"
                     aria-expanded={servicesOpen}
                     onClick={() => {
-                      if (servicesOpen && Date.now() - hoverOpenedAtRef.current < 400) {
+                      if (Date.now() - hoverOpenedAtRef.current < 400) {
+                        setServicesOpen(true);
                         return;
                       }
                       setServicesOpen((open) => !open);
