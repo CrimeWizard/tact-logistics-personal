@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import PageHero from "../components/shared/PageHero";
 import SectionHeading from "../components/shared/SectionHeading";
 import TurnstileWidget, { isTurnstileEnabled } from "../components/shared/TurnstileWidget";
@@ -274,11 +273,7 @@ export default function Contact() {
                       </Button>
 
                       <p className="text-xs text-muted-foreground leading-relaxed">
-                        Information submitted is used only to respond to your inquiry. See our{" "}
-                        <Link to="/privacy" className="text-accent underline hover:text-accent/80">
-                          Privacy Notice (Draft)
-                        </Link>
-                        .
+                        Information submitted through this form is used solely by Tact Freight to respond to your inquiry.
                       </p>
                     </form>
                   </>

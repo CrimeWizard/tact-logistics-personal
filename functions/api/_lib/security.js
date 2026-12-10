@@ -3,8 +3,41 @@ const DEFAULT_ALLOWED_ORIGINS = [
   "https://www.tactfreight.com",
 ];
 
-const PREVIEW_ORIGIN_PATTERN = /^https:\/\/[a-z0-9-]+\.tact-marketing\.pages\.dev$/i;
+const PREVIEW_ORIGIN_PATTERN = /^https:\/\/[a-z0-9-]+\.(?:tact-marketing|tact-logistics-personal)\.pages\.dev$/i;
 const LOCAL_ORIGIN_PATTERN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+
+export function isPreviewHost(request) {
+  try {
+    const host = new URL(request.url).hostname.toLowerCase();
+    return host.endsWith(".pages.dev");
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Enforces strict data isolation on Cloudflare Pages Preview deployments (*.pages.dev).
+ * Preview deployments NEVER write to production GOOGLE_SHEET_ID; they require a distinct
+ * PREVIEW_GOOGLE_SHEET_ID configured specifically for isolated preview testing.
+ */
+export function resolveTargetSheetId(request, env = {}) {
+  if (isPreviewHost(request)) {
+    const previewSheet = cleanText(env?.PREVIEW_GOOGLE_SHEET_ID, 200);
+    const prodSheet = cleanText(env?.GOOGLE_SHEET_ID, 200);
+    if (!previewSheet || (prodSheet && previewSheet === prodSheet)) {
+      return {
+        ok: false,
+        status: 503,
+        error:
+          "Preview environment is isolated from production customer data. Configure a separate PREVIEW_GOOGLE_SHEET_ID to test live spreadsheet submissions.",
+      };
+    }
+    return { ok: true, sheetId: previewSheet, isPreview: true };
+  }
+
+  const sheetId = cleanText(env?.GOOGLE_SHEET_ID, 200);
+  return { ok: true, sheetId, isPreview: false };
+}
 
 export const MAX_BODY_BYTES = 16 * 1024;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;

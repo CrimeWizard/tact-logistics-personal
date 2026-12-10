@@ -11,6 +11,7 @@ import {
   isDisallowedCrossOrigin,
   isHoneypotTriggered,
   parseJsonBody,
+  resolveTargetSheetId,
   validateContactPayload,
   verifyTurnstileIfConfigured,
 } from "./_lib/security.js";
@@ -59,8 +60,14 @@ export async function onRequestPost(context) {
     return new Response(JSON.stringify({ error: turnstile.error }), { status: 403, headers });
   }
 
+  const target = resolveTargetSheetId(request, env);
+  if (!target.ok) {
+    return new Response(JSON.stringify({ error: target.error }), { status: target.status, headers });
+  }
+  const runtimeEnv = { ...env, TARGET_GOOGLE_SHEET_ID: target.sheetId };
+
   try {
-    const token = await getAccessToken(env);
+    const token = await getAccessToken(runtimeEnv);
     const now = new Date().toLocaleString("en-EG", { timeZone: "Africa/Cairo" });
     const v = validation.value;
 
@@ -74,7 +81,7 @@ export async function onRequestPost(context) {
       "New",
     ];
 
-    const res = await appendRowToSheet(env, token, "Contacts", row);
+    const res = await appendRowToSheet(runtimeEnv, token, "Contacts", row);
     if (!res.ok) {
       console.error("[submit-contact] Sheet append failed", { status: res.status });
       return new Response(JSON.stringify({ error: GENERIC_ERROR }), { status: 500, headers });
@@ -85,9 +92,9 @@ export async function onRequestPost(context) {
       const appendResult = await res.json();
       const rowIndex = getRowIndexFromAppendResponse(appendResult);
       if (rowIndex !== null) {
-        const sheetId = await getSheetId(env, token, "Contacts");
+        const sheetId = await getSheetId(runtimeEnv, token, "Contacts");
         if (sheetId !== null) {
-          await setRowBold(env, token, sheetId, rowIndex, row.length, false);
+          await setRowBold(runtimeEnv, token, sheetId, rowIndex, row.length, false);
         }
       }
     } catch {

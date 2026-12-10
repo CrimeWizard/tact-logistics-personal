@@ -24,6 +24,23 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfUse = lazy(() => import("./pages/TermsOfUse"));
 const PageNotFound = lazy(() => import("./lib/PageNotFound"));
 
+/**
+ * Unfinished legal drafts are never exposed on production tactfreight.com.
+ * They remain accessible only on controlled non-production review hosts
+ * (localhost / *.tact-marketing.pages.dev) or when explicitly enabled for review.
+ */
+function isControlledLegalReviewHost() {
+  if (import.meta.env.VITE_ENABLE_LEGAL_DRAFTS === "true") return true;
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname.toLowerCase();
+  return (
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host.endsWith(".tact-marketing.pages.dev") ||
+    host.endsWith(".tact-logistics-personal.pages.dev")
+  );
+}
+
 function DeferredPage({ children }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
@@ -33,6 +50,8 @@ function DeferredPage({ children }) {
 }
 
 function App() {
+  const allowLegalDraftRoutes = isControlledLegalReviewHost();
+
   return (
     <MotionConfig reducedMotion="user">
       <Router>
@@ -54,8 +73,12 @@ function App() {
             <Route path="/contact" element={<DeferredPage><Contact /></DeferredPage>} />
             <Route path="/quote" element={<DeferredPage><Quote /></DeferredPage>} />
             <Route path="/careers" element={<DeferredPage><Careers /></DeferredPage>} />
-            <Route path="/privacy" element={<DeferredPage><PrivacyPolicy /></DeferredPage>} />
-            <Route path="/terms" element={<DeferredPage><TermsOfUse /></DeferredPage>} />
+            {allowLegalDraftRoutes && (
+              <>
+                <Route path="/privacy" element={<DeferredPage><PrivacyPolicy /></DeferredPage>} />
+                <Route path="/terms" element={<DeferredPage><TermsOfUse /></DeferredPage>} />
+              </>
+            )}
             <Route path="*" element={<DeferredPage><PageNotFound /></DeferredPage>} />
           </Route>
         </Routes>

@@ -82,16 +82,16 @@ export const ROUTE_META = {
       "Explore logistics, operations, customs clearance, and commercial career opportunities with Tact Freight in Cairo, Egypt.",
   },
   "/privacy": {
-    title: "Privacy Notice (Draft Pending Legal Review) | Tact Freight",
+    title: "Privacy Notice (Controlled Draft — Pending Legal Review) | Tact Freight",
     description:
-      "Draft Privacy Notice outlining how Tact Freight handles website inquiry and recruitment data, prepared for legal counsel review.",
-    robots: "noindex,follow",
+      "Working Privacy Notice draft prepared for legal counsel review; not published as an official policy.",
+    robots: "noindex,nofollow",
   },
   "/terms": {
-    title: "Terms of Use (Draft Pending Legal Review) | Tact Freight",
+    title: "Terms of Use (Controlled Draft — Pending Legal Review) | Tact Freight",
     description:
-      "Draft Terms of Use for tactfreight.com, prepared for professional legal review.",
-    robots: "noindex,follow",
+      "Working Terms of Use draft prepared for legal counsel review; not published as an official policy.",
+    robots: "noindex,nofollow",
   },
 };
 

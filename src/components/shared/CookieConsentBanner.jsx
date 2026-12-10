@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { getAnalyticsConsent, isGa4Configured, setAnalyticsConsent } from "../../lib/analytics";
 
 export default function CookieConsentBanner() {
@@ -26,11 +25,7 @@ export default function CookieConsentBanner() {
     >
       <p className="text-sm font-semibold text-primary mb-1.5">Analytics Preferences</p>
       <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-        With your permission, we use optional analytics cookies to understand site usage and improve our logistics services. Essential site functionality does not require analytics cookies.{" "}
-        <Link to="/privacy" className="text-accent underline hover:text-accent/80">
-          Read Privacy Notice
-        </Link>
-        .
+        With your permission, we use optional analytics cookies to understand site usage and improve our logistics services. Essential site functionality does not require analytics cookies.
       </p>
       <div className="flex flex-wrap items-center gap-2.5">
         <button

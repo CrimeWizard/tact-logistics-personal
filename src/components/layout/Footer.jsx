@@ -22,8 +22,6 @@ const footerCompany = [
   { label: "Request a Quote", path: "/quote" },
   { label: "Contact Us", path: "/contact" },
   { label: "Careers", path: "/careers" },
-  { label: "Privacy Notice (Draft)", path: "/privacy" },
-  { label: "Terms of Use (Draft)", path: "/terms" },
 ];
 
 const accreditationLogos = [

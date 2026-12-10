@@ -317,4 +317,76 @@ test("Edge configs (_redirects, _headers) and source code hygiene checks pass", 
   }
   assert.ok(!fs.existsSync(path.resolve("src/pages/CaseStudies.jsx")), "Fabricated CaseStudies.jsx must be removed");
   assert.ok(!fs.existsSync(path.resolve("public/seamless-hero.mp4")), "Unused MP4 video must be removed");
+
+  // Unfinished legal drafts must not be linked in visitor-facing footer or forms
+  for (const uiFile of [
+    "src/components/layout/Footer.jsx",
+    "src/pages/Quote.jsx",
+    "src/pages/Contact.jsx",
+    "src/pages/Careers.jsx",
+  ]) {
+    const content = fs.readFileSync(path.resolve(uiFile), "utf8");
+    assert.ok(!content.includes("Privacy Notice (Draft)"), `${uiFile} must not expose draft policy link`);
+    assert.ok(!content.includes("Terms of Use (Draft)"), `${uiFile} must not expose draft terms link`);
+  }
+  assert.ok(headers.includes("X-Robots-Tag: noindex, nofollow"), "_headers must noindex draft legal routes");
+});
+
+test("Preview hosts (*.pages.dev) are strictly isolated from production GOOGLE_SHEET_ID", async () => {
+  resetRateLimitStoreForTests();
+  const envWithProdOnly = await createEphemeralTestEnv({ GOOGLE_SHEET_ID: "prod-sheet-id" });
+  let upstreamCalled = false;
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    upstreamCalled = true;
+    if (String(url).includes("oauth2.googleapis.com/token")) {
+      return new Response(JSON.stringify({ access_token: "mock-token" }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ updates: { updatedRange: "Quotes!A2:K2" } }), { status: 200 });
+  };
+
+  try {
+    const makePreviewReq = () =>
+      new Request("https://abc123.tact-marketing.pages.dev/api/submit-quote", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://abc123.tact-marketing.pages.dev",
+          "CF-Connecting-IP": "198.51.100.20",
+        },
+        body: JSON.stringify({
+          full_name: "Preview Tester",
+          email: "preview@example.com",
+          service_type: "sea_freight",
+        }),
+      });
+
+    // 1. Preview without PREVIEW_GOOGLE_SHEET_ID -> MUST block (503) and NEVER call Google APIs
+    const blockedRes = await quotePost({ request: makePreviewReq(), env: envWithProdOnly });
+    assert.equal(blockedRes.status, 503);
+    assert.equal(upstreamCalled, false, "Preview without PREVIEW_GOOGLE_SHEET_ID must never write to prod sheet");
+
+    // 2. Preview WITH same ID as prod -> MUST still block (503)
+    const sameIdEnv = { ...envWithProdOnly, PREVIEW_GOOGLE_SHEET_ID: "prod-sheet-id" };
+    const sameRes = await quotePost({ request: makePreviewReq(), env: sameIdEnv });
+    assert.equal(sameRes.status, 503);
+    assert.equal(upstreamCalled, false);
+
+    // 3. Preview WITH distinct PREVIEW_GOOGLE_SHEET_ID -> MUST write ONLY to preview sheet ID
+    const writtenUrls = [];
+    globalThis.fetch = async (url) => {
+      writtenUrls.push(String(url));
+      if (String(url).includes("oauth2.googleapis.com/token")) {
+        return new Response(JSON.stringify({ access_token: "mock-token" }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ updates: { updatedRange: "Quotes!A2:K2" } }), { status: 200 });
+    };
+    const isolatedEnv = { ...envWithProdOnly, PREVIEW_GOOGLE_SHEET_ID: "isolated-preview-sheet-999" };
+    const okRes = await quotePost({ request: makePreviewReq(), env: isolatedEnv });
+    assert.equal(okRes.status, 200);
+    assert.ok(writtenUrls.some((u) => u.includes("isolated-preview-sheet-999")));
+    assert.ok(!writtenUrls.some((u) => u.includes("prod-sheet-id")));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

@@ -5,10 +5,11 @@ export function corsHeaders(request, env, extra = {}) {
 }
 
 export async function appendRowToSheet(env, token, sheetName, row, fetchImpl = fetch) {
+  const targetSheetId = env.TARGET_GOOGLE_SHEET_ID || env.GOOGLE_SHEET_ID;
   const safeRow = row.map((cell) => neutralizeSpreadsheetCell(cell));
   const encodedSheet = encodeURIComponent(sheetName);
   const res = await fetchImpl(
-    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(env.GOOGLE_SHEET_ID)}/values/${encodedSheet}!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(targetSheetId)}/values/${encodedSheet}!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
     {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -20,7 +21,8 @@ export async function appendRowToSheet(env, token, sheetName, row, fetchImpl = f
 }
 
 export async function getAccessToken(env, fetchImpl = fetch) {
-  if (!env?.GOOGLE_SHEET_ID || !env?.GOOGLE_SERVICE_ACCOUNT_EMAIL || !env?.GOOGLE_PRIVATE_KEY) {
+  const targetSheetId = env?.TARGET_GOOGLE_SHEET_ID || env?.GOOGLE_SHEET_ID;
+  if (!targetSheetId || !env?.GOOGLE_SERVICE_ACCOUNT_EMAIL || !env?.GOOGLE_PRIVATE_KEY) {
     throw new Error("Missing Google Sheets service configuration");
   }
 
@@ -47,8 +49,9 @@ export async function getAccessToken(env, fetchImpl = fetch) {
 }
 
 export async function getSheetId(env, token, sheetName, fetchImpl = fetch) {
+  const targetSheetId = env.TARGET_GOOGLE_SHEET_ID || env.GOOGLE_SHEET_ID;
   const res = await fetchImpl(
-    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(env.GOOGLE_SHEET_ID)}?fields=sheets.properties`,
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(targetSheetId)}?fields=sheets.properties`,
     {
       headers: { Authorization: `Bearer ${token}` },
     }
@@ -74,8 +77,9 @@ export function getRowIndexFromAppendResponse(result) {
 }
 
 export async function setRowBold(env, token, sheetId, rowIndex, columnCount, bold, fetchImpl = fetch) {
+  const targetSheetId = env.TARGET_GOOGLE_SHEET_ID || env.GOOGLE_SHEET_ID;
   const res = await fetchImpl(
-    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(env.GOOGLE_SHEET_ID)}:batchUpdate`,
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(targetSheetId)}:batchUpdate`,
     {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },

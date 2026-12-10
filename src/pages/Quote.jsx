@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import PageHero from "../components/shared/PageHero";
 import TurnstileWidget, { isTurnstileEnabled } from "../components/shared/TurnstileWidget";
 import { Button } from "@/components/ui/button";
@@ -327,15 +327,7 @@ export default function Quote() {
               </Button>
 
               <p className="text-xs text-muted-foreground leading-relaxed">
-                By submitting this inquiry, you acknowledge our{" "}
-                <Link to="/privacy" className="text-accent underline hover:text-accent/80">
-                  Privacy Notice (Draft)
-                </Link>{" "}
-                and{" "}
-                <Link to="/terms" className="text-accent underline hover:text-accent/80">
-                  Terms of Use (Draft)
-                </Link>
-                .
+                Information submitted through this form is used solely by Tact Freight to prepare and respond to your quotation request.
               </p>
             </form>
           </div>

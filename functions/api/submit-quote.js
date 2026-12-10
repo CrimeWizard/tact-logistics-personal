@@ -4,6 +4,7 @@ import {
   isDisallowedCrossOrigin,
   isHoneypotTriggered,
   parseJsonBody,
+  resolveTargetSheetId,
   validateQuotePayload,
   verifyTurnstileIfConfigured,
 } from "./_lib/security.js";
@@ -52,8 +53,14 @@ export async function onRequestPost(context) {
     return new Response(JSON.stringify({ error: turnstile.error }), { status: 403, headers });
   }
 
+  const target = resolveTargetSheetId(request, env);
+  if (!target.ok) {
+    return new Response(JSON.stringify({ error: target.error }), { status: target.status, headers });
+  }
+  const runtimeEnv = { ...env, TARGET_GOOGLE_SHEET_ID: target.sheetId };
+
   try {
-    const token = await getAccessToken(env);
+    const token = await getAccessToken(runtimeEnv);
     const now = new Date().toLocaleString("en-EG", { timeZone: "Africa/Cairo" });
     const v = validation.value;
     const row = [
@@ -70,7 +77,7 @@ export async function onRequestPost(context) {
       "New",
     ];
 
-    const result = await appendRowToSheet(env, token, "Quotes", row);
+    const result = await appendRowToSheet(runtimeEnv, token, "Quotes", row);
     if (!result.ok) {
       console.error("[submit-quote] Sheet append failed", { status: result.status });
       return new Response(JSON.stringify({ error: GENERIC_ERROR }), { status: 500, headers });

@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import PageHero from "../components/shared/PageHero";
 import SectionHeading from "../components/shared/SectionHeading";
@@ -506,11 +505,7 @@ export default function Careers() {
                   <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileResetKey} />
 
                   <p className="text-sm text-muted-foreground">
-                    After submitting, our team will contact you if your CV or supporting documents are required. See our{" "}
-                    <Link to="/privacy" className="text-accent underline hover:text-accent/80">
-                      Privacy Notice (Draft)
-                    </Link>
-                    .
+                    After submitting, our team will contact you if your CV or supporting documents are required. Submitted details are used solely for recruitment evaluation.
                   </p>
 
                   <Button
