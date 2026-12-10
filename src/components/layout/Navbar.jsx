@@ -34,6 +34,7 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const servicesMenuRef = useRef(null);
+  const hoverOpenedAtRef = useRef(0);
   const location = useLocation();
 
   useEffect(() => {
@@ -103,9 +104,13 @@ export default function Navbar() {
                   key={link.label}
                   ref={servicesMenuRef}
                   className="relative"
-                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseEnter={() => {
+                    if (!servicesOpen) {
+                      hoverOpenedAtRef.current = Date.now();
+                      setServicesOpen(true);
+                    }
+                  }}
                   onMouseLeave={() => setServicesOpen(false)}
-                  onFocus={() => setServicesOpen(true)}
                   onBlur={(event) => {
                     if (!event.currentTarget.contains(event.relatedTarget)) {
                       setServicesOpen(false);
@@ -121,7 +126,12 @@ export default function Navbar() {
                     }`}
                     aria-haspopup="menu"
                     aria-expanded={servicesOpen}
-                    onClick={() => setServicesOpen((open) => !open)}
+                    onClick={() => {
+                      if (servicesOpen && Date.now() - hoverOpenedAtRef.current < 400) {
+                        return;
+                      }
+                      setServicesOpen((open) => !open);
+                    }}
                   >
                     {link.label}
                     <ChevronDown
