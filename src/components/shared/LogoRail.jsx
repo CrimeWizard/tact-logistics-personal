@@ -45,7 +45,26 @@ export default function LogoRail({
   backgroundTone = "background",
   label = "Company logos",
 }) {
-  const [paused, setPaused] = useState(false);
+  const [motionChoice, setMotionChoice] = useState(null);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const paused = motionChoice === "pause" || (motionChoice === null && reducedMotion);
+  const manual = reducedMotion && motionChoice !== "play";
+  const viewportRef = useRef(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (event) => setReducedMotion(event.matches);
+    query.addEventListener("change", onChange);
+    setReducedMotion(query.matches);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  function toggleMotion() {
+    if (paused && viewportRef.current) viewportRef.current.scrollLeft = 0;
+    setMotionChoice(paused ? "play" : "pause");
+  }
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
   const railRef = useRef(null);
@@ -77,11 +96,13 @@ export default function LogoRail({
       className="logo-rail group relative"
       data-visible={visible ? "true" : "false"}
       data-paused={paused ? "true" : "false"}
+      data-motion={motionChoice ?? "auto"}
+      data-manual={manual ? "true" : "false"}
       role="region"
       aria-roledescription="marquee"
       aria-label={label}
     >
-      <div className="logo-rail-viewport relative overflow-hidden">
+      <div ref={viewportRef} className="logo-rail-viewport relative overflow-hidden" tabIndex={manual ? 0 : undefined} aria-label={manual ? `Scroll ${label.toLowerCase()} horizontally` : undefined}>
         {/* Soft left & right edge fade masks matching original presentation */}
         <div
           aria-hidden="true"
@@ -96,7 +117,7 @@ export default function LogoRail({
         <div
           className="logo-rail-track flex w-max py-2"
           style={{
-            animationDuration: `${duration}s`,
+            "--logo-rail-duration": `${duration}s`,
             animationDirection: reverse ? "reverse" : "normal",
           }}
         >
@@ -117,7 +138,7 @@ export default function LogoRail({
       <div className="logo-rail-controls mt-2 flex justify-end">
         <button
           type="button"
-          onClick={() => setPaused((p) => !p)}
+          onClick={toggleMotion}
           aria-label={paused ? `Resume scrolling ${label.toLowerCase()}` : `Pause scrolling ${label.toLowerCase()}`}
           className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/90 px-3 py-1 text-[11px] font-medium text-muted-foreground hover:border-accent/30 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
         >

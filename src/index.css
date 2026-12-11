@@ -99,17 +99,46 @@
 
 .logo-rail-track {
   animation-name: logoRailMarquee;
+  animation-duration: var(--logo-rail-duration, 36s);
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   animation-play-state: running;
   will-change: transform;
 }
 
-.logo-rail-viewport:hover .logo-rail-track,
-.logo-rail-viewport:focus-within .logo-rail-track,
+
 .logo-rail[data-paused="true"] .logo-rail-track,
 .logo-rail[data-visible="false"] .logo-rail-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .logo-rail-viewport:hover .logo-rail-track {
+    animation-play-state: paused;
+  }
+}
+
+.logo-rail-viewport:focus-within .logo-rail-track {
+  animation-play-state: paused;
+}
+
+/* Reduced motion preserves the single-row strip and exposes an explicit Play
+   control. Users may scroll manually or opt in to this specific animation. */
+.logo-rail[data-manual="true"] .logo-rail-viewport {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.logo-rail[data-manual="true"] .logo-rail-track {
+  animation: none !important;
+  transform: none !important;
+  will-change: auto;
+}
+
+.logo-rail[data-manual="true"] .logo-rail-duplicate,
+.logo-rail[data-manual="true"] .logo-rail-fade {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -120,32 +149,10 @@
     scroll-behavior: auto !important;
   }
 
-  .logo-rail-viewport {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .logo-rail-track {
-    animation: none !important;
-    transform: none !important;
-  }
-
-  .logo-rail-duplicate,
-  .logo-rail-fade,
-  .logo-rail-controls {
-    display: none;
-  }
-
-  .logo-rail-track,
-  .logo-rail-track > div:first-child {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-right: 0;
-  }
-
-  .logo-rail-track > div:first-child > div {
-    width: min(196px, 100%);
+  /* Explicit opt-in applies only to this rail, not other page animations. */
+  .logo-rail[data-motion="play"] .logo-rail-track {
+    animation-duration: var(--logo-rail-duration, 36s) !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
