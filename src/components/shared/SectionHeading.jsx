@@ -1,5 +1,4 @@
 import React from "react";
-import Reveal from "./Reveal";
 
 export default function SectionHeading({
   label,
@@ -7,34 +6,24 @@ export default function SectionHeading({
   description,
   subtitle,
   light = false,
-  centered = true,
+  centered = false,
   className = "",
 }) {
   const bodyText = description ?? subtitle;
 
   return (
-    <Reveal className={`mb-12 md:mb-14 ${centered ? "text-center" : ""} ${className}`}>
+    <div className={`mb-10 ${centered ? "text-center" : ""} ${className}`}>
       {label && (
-        <span
-          className={`inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] mb-3.5 ${
+        <p
+          className={`text-xs font-bold uppercase tracking-[0.16em] mb-2 ${
             light ? "text-accent-bright" : "text-[#c41717]"
           }`}
         >
-          <span
-            className={`w-6 h-[2px] rounded-full ${light ? "bg-accent-bright" : "bg-accent"}`}
-            aria-hidden="true"
-          />
           {label}
-          {centered && (
-            <span
-              className={`w-6 h-[2px] rounded-full ${light ? "bg-accent-bright" : "bg-accent"}`}
-              aria-hidden="true"
-            />
-          )}
-        </span>
+        </p>
       )}
       <h2
-        className={`text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.12] text-balance ${
+        className={`text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight leading-[1.15] text-balance ${
           light ? "text-white" : "text-primary"
         }`}
       >
@@ -42,13 +31,13 @@ export default function SectionHeading({
       </h2>
       {bodyText && (
         <p
-          className={`mt-4 text-base sm:text-lg max-w-2xl leading-relaxed ${
+          className={`mt-3 text-base max-w-2xl leading-relaxed ${
             centered ? "mx-auto" : ""
           } ${light ? "text-slate-300" : "text-muted-foreground"}`}
         >
           {bodyText}
         </p>
       )}
-    </Reveal>
+    </div>
   );
 }

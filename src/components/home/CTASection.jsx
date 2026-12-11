@@ -1,77 +1,75 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Mail, Phone } from "lucide-react";
+import { ArrowRight, Phone, Mail } from "lucide-react";
 import { CONTACT_INFO } from "../../data/siteConfig";
 import { trackEvent } from "../../lib/analytics";
-import Reveal from "../shared/Reveal";
 
-const BANNER_IMG = "/service-images/optimized/sea-freight-strip.webp";
+const CTA_BG = "/service-images/optimized/sea-freight-strip.webp";
 
-export default function CTASection({ defaultService = null }) {
-  const quoteHref = defaultService ? `/quote?service=${defaultService}` : "/quote";
-
+export default function CTASection() {
   return (
-    <section className="relative overflow-hidden bg-primary py-20 md:py-24">
-      {/* Authentic maritime photography replacing blurry generic smartphone stock */}
+    <section className="relative overflow-hidden bg-primary py-16 md:py-20">
       <img
-        src={BANNER_IMG}
+        src={CTA_BG}
         alt=""
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover opacity-35"
+        className="absolute inset-0 w-full h-full object-cover opacity-30"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0b1322]/95 via-[#0b1322]/80 to-[#0b1322]/70"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute top-0 right-0 w-[480px] h-[480px] bg-accent/15 rounded-full blur-[130px] pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-r from-[#0b1322]/95 via-[#0b1322]/85 to-[#0b1322]/75"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-        <Reveal className="rounded-3xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-8 sm:p-12 md:p-14 shadow-2xl">
-          <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-8 items-center">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-accent-bright mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-bright animate-pulse" aria-hidden="true" />
-                Commercial Desk · Cairo, Egypt
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.1]">
-                Ready to Move <span className="text-accent-bright">Your Next Shipment?</span>
-              </h2>
-              <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-                Share your route, cargo profile, and target timing. Our Cairo commercial and customs specialists will return a clear, practical shipping option tailored to your lane.
-              </p>
-            </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent-bright mb-2">
+            Cairo Commercial Desk
+          </p>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-[1.12]">
+            Ready to Move Your Next Shipment?
+          </h2>
+          <p className="mt-3 text-base text-slate-200 leading-relaxed">
+            Share your route, cargo details, and target dates. Our Cairo team will respond with a clear freight and customs plan.
+          </p>
+        </div>
 
-            <div className="flex flex-col gap-3.5">
-              <Link
-                to={quoteHref}
-                className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-accent hover:bg-accent/90 px-7 py-4 text-base font-bold text-white shadow-xl shadow-accent/35 transition-all hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-accent/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                Request a Quote
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 px-7 py-4 text-base font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <Mail className="w-4 h-4 text-accent-bright" aria-hidden="true" />
-                Contact Our Team
-              </Link>
-              <a
-                href={CONTACT_INFO.phoneHref}
-                onClick={() => trackEvent("phone_click", { location: "cta_banner" })}
-                className="inline-flex items-center justify-center gap-2 pt-1 text-sm font-semibold text-slate-200 hover:text-white transition-colors tabular-nums"
-              >
-                <Phone className="w-4 h-4 text-accent-bright" aria-hidden="true" />
-                Direct Desk: {CONTACT_INFO.phoneDisplay}
-              </a>
-            </div>
+        <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/quote"
+              className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-[#be1818] text-white px-6 py-3.5 rounded-md font-bold text-sm transition-colors"
+            >
+              Request a Quote
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center border border-white/30 hover:border-white text-white px-6 py-3.5 rounded-md font-semibold text-sm transition-colors"
+            >
+              Contact Our Team
+            </Link>
           </div>
-        </Reveal>
+          <div className="flex flex-wrap items-center gap-5 text-xs text-slate-300 pt-1">
+            <a
+              href={CONTACT_INFO.phoneHref}
+              onClick={() => trackEvent("phone_click", { location: "cta_band" })}
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors tabular-nums"
+            >
+              <Phone className="w-3.5 h-3.5 text-accent-bright" aria-hidden="true" />
+              {CONTACT_INFO.phoneDisplay}
+            </a>
+            <a
+              href={CONTACT_INFO.emailHref}
+              onClick={() => trackEvent("email_click", { location: "cta_band" })}
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-accent-bright" aria-hidden="true" />
+              {CONTACT_INFO.email}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

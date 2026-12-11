@@ -6,7 +6,7 @@
 export const ADVANTAGE_PILLARS = [
   {
     title: "Supply Chain Simplification",
-    desc: "We bring international ocean/air booking, Egyptian customs brokerage, and inland delivery under one accountable team—eliminating fragmented handoffs.",
+    desc: "We handle international ocean and air booking, Egyptian customs brokerage, and inland delivery under one Cairo operations team.",
     image: "/service-images/optimized/supply-chain.webp",
   },
   {

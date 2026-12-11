@@ -30,7 +30,7 @@ export const SERVICES_CATALOG = [
     ],
     leadTitle: "Dependable Ocean Capacity Across Every Major Maritime Lane",
     leadSummary:
-      "Tact Freight coordinates import and export ocean shipments through relationships with leading global container lines—aligning vessel schedules, port documentation, and customs readiness so containers clear Egyptian terminals without avoidable demurrage.",
+      "Tact Freight coordinates import and export ocean shipments through relationships with leading global container lines, aligning vessel schedules, port documentation, and customs readiness so containers clear Egyptian terminals without avoidable demurrage.",
     idealFor: [
       "Egyptian importers sourcing full or partial container loads from Asia, Europe, and the Americas",
       "Industrial manufacturers importing recurring raw materials, spare parts, and production machinery",
@@ -209,7 +209,7 @@ export const SERVICES_CATALOG = [
     faqs: [
       {
         q: "How is air freight chargeable weight calculated?",
-        a: "Airlines bill by chargeable weight—whichever is higher between actual gross weight (kg) and volumetric weight (length × width × height in cm ÷ 6,000). Providing exact carton dimensions helps us quote accurately.",
+        a: "Airlines bill by chargeable weight, whichever is higher between actual gross weight (kg) and volumetric weight (length × width × height in cm ÷ 6,000). Providing exact carton dimensions helps us quote accurately.",
       },
       {
         q: "Do air shipments into Egypt require Advance Cargo Information (ACI)?",
@@ -232,7 +232,7 @@ export const SERVICES_CATALOG = [
     navDesc: "NAFEZA, ACI & port clearance",
     category: "Egyptian Brokerage",
     cardDesc: "Licensed Egyptian customs brokerage covering NAFEZA, Sea & Air ACI/ACID, CargoX, GOEIC, and tariff classification across ports and airports.",
-    heroSubtitle: "Disciplined Egyptian customs brokerage across Alexandria, Port Said, Damietta, Sokhna, and Cairo Airport—backed by live 6-stage milestone visibility.",
+    heroSubtitle: "Disciplined Egyptian customs brokerage across Alexandria, Port Said, Damietta, Sokhna, and Cairo Airport with live 6-stage clearance visibility.",
     heroImage: "/service-images/optimized/customs-clearance-hero.webp",
     heroImageMobile: "/service-images/optimized/customs-clearance-hero-mobile.webp",
     stripImage: "/service-images/optimized/customs-clearance-strip.webp",
@@ -671,7 +671,7 @@ export const SERVICES_CATALOG = [
     ],
     leadTitle: "Specialized Rolling Cargo & Automotive Logistics Expertise",
     leadSummary:
-      "Tact Freight brings deep operational familiarity with Egypt's automotive and heavy-machinery supply chains—coordinating RoRo vessel bookings, lashing and terminal inspection, customs release, and carrier distribution.",
+      "Tact Freight brings deep operational familiarity with Egypt's automotive and heavy-machinery supply chains, coordinating RoRo vessel bookings, lashing and terminal inspection, customs release, and carrier distribution.",
     idealFor: [
       "Automotive distributors, OEMs, and commercial vehicle fleet importers",
       "Construction, agricultural, and mining machinery dealers",
@@ -775,7 +775,7 @@ export const SERVICES_CATALOG = [
     ],
     leadTitle: "Prevent Costly Shipping & Customs Mistakes Before Cargo Moves",
     leadSummary:
-      "Most expensive port delays start weeks before a vessel sails—with mismatched Incoterms, missing GOEIC registrations, incomplete CargoX documents, or suboptimal transport modes. Tact Freight's advisory desk equips procurement and supply chain teams with grounded, actionable Egyptian trade guidance.",
+      "Most expensive port delays start weeks before a vessel sails, caused by mismatched Incoterms, missing GOEIC registrations, incomplete CargoX documents, or suboptimal transport modes. Tact Freight's advisory desk equips procurement and supply chain teams with grounded, actionable Egyptian trade guidance.",
     idealFor: [
       "Companies launching new product imports into Egypt or opening new supplier countries",
       "Procurement teams reviewing Incoterms® 2020 trade terms (FOB, CIF, EXW, DAP) to control landed costs",
@@ -845,7 +845,7 @@ export const SERVICES_CATALOG = [
     faqs: [
       {
         q: "Can we consult Tact Freight before finalizing our overseas supplier contract?",
-        a: "Yes—in fact, reviewing Incoterms, document requirements, and Egypt regulatory prerequisites before signing or opening an L/C is the best way to avoid costly amendments later.",
+        a: "Yes. Reviewing Incoterms, document requirements, and Egypt regulatory prerequisites before signing or opening an L/C is the best way to avoid costly amendments later.",
       },
       {
         q: "Is regulatory guidance a substitute for official Customs Authority rulings?",
