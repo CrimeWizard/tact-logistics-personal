@@ -15,6 +15,7 @@ export default function CustomSelect({
   placeholder = "Select an option",
   hasError = false,
   className = "",
+  triggerClassName = "",
 }) {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(() =>
@@ -99,13 +100,13 @@ export default function CustomSelect({
         aria-invalid={hasError || undefined}
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={handleTriggerKeyDown}
-        className={`flex h-11 w-full items-center justify-between gap-2 rounded-md border bg-white px-3.5 text-left text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        className={`flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-background px-3.5 text-left text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
           hasError
             ? "border-red-500 ring-1 ring-red-500 text-primary"
             : open
-            ? "border-accent ring-2 ring-accent/15 text-primary"
-            : "border-border hover:border-primary/40 text-primary"
-        }`}
+            ? "border-accent ring-2 ring-accent/20 bg-white text-primary shadow-sm"
+            : "border-border hover:border-accent/40 text-primary"
+        } ${triggerClassName}`}
       >
         <span className={`truncate ${selectedOption ? "text-primary" : "text-muted-foreground"}`}>
           {selectedOption ? selectedOption.label : placeholder}
@@ -123,7 +124,7 @@ export default function CustomSelect({
           id={listboxId}
           role="listbox"
           aria-labelledby={labelId}
-          className="absolute left-0 right-0 top-full z-40 mt-1.5 max-h-64 overflow-y-auto rounded-md border border-border bg-white py-1.5 shadow-[0_18px_40px_-14px_rgba(11,19,34,0.28)]"
+          className="absolute left-0 right-0 top-full z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-border/90 bg-white p-1.5 shadow-[0_20px_48px_-14px_rgba(11,19,34,0.32)]"
         >
           {options.map((opt, index) => {
             const isSelected = opt.value === value;
@@ -138,9 +139,9 @@ export default function CustomSelect({
                   e.preventDefault();
                   handleSelect(opt.value);
                 }}
-                className={`flex cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-sm transition-colors ${
+                className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                   isSelected
-                    ? "bg-accent/10 font-semibold text-accent"
+                    ? "bg-accent/10 font-bold text-accent"
                     : isHighlighted
                     ? "bg-muted text-primary font-medium"
                     : "text-primary/90 hover:bg-muted"

@@ -1,25 +1,30 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, ChevronDown, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
 import PageHero from "./PageHero";
 import SectionHeading from "./SectionHeading";
+import Reveal from "./Reveal";
 import CTASection from "../home/CTASection";
-import { CONTACT_INFO } from "../../data/siteConfig";
 import { SERVICES_BY_SLUG } from "../../data/services";
-import { trackEvent } from "../../lib/analytics";
+import { CONTACT_INFO } from "../../data/siteConfig";
 
 /**
- * Streamlined enterprise service landing page template.
- * Replaces repetitive card walls and duplicate photo banners with clean
- * architectural specs, hairline-divided capabilities, workflow, and FAQs.
+ * Reusable, deeply differentiated Enterprise Service Page Template.
+ * Every service renders its own operational parameters, customer fit,
+ * 6 capabilities, 4-step workflow, FAQs, contextual cross-service links,
+ * and optional custom mid-page showcase (e.g., Portal Showcase on Customs Clearance).
  */
 export default function ServiceTemplate({ service, extraSection = null }) {
   const [openFaq, setOpenFaq] = useState(0);
   const relatedServices = (service.relatedSlugs || [])
     .map((slug) => SERVICES_BY_SLUG[slug])
     .filter(Boolean);
-  const quoteHref = `/quote?service=${encodeURIComponent(service.quoteValue)}`;
-  const primaryPhoto = service.gallery?.[0] || service.stripImage || service.heroImage;
 
   return (
     <>
@@ -28,208 +33,224 @@ export default function ServiceTemplate({ service, extraSection = null }) {
         title={service.title}
         subtitle={service.heroSubtitle}
         image={service.heroImage}
-        mobileImage={service.heroMobileImage}
-        breadcrumb={service.shortTitle}
+        mobileImage={service.heroImageMobile}
         parentBreadcrumb={{ label: "Services", path: "/services" }}
-        cta={{ label: service.ctaLabel, to: quoteHref }}
+        breadcrumb={service.shortTitle}
+        cta={{
+          label: service.ctaLabel,
+          to: `/quote?service=${service.quoteValue}`,
+        }}
       />
 
-      {/* Crisp Hairline-Divided Operational Specs Bar */}
-      {service.specs?.length > 0 && (
-        <section className="bg-white border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
-              {service.specs.map((spec, idx) => (
-                <div
-                  key={spec.label}
-                  className={`${idx > 0 ? "pt-4 sm:pt-0 sm:pl-6" : ""} ${idx < service.specs.length - 1 ? "pb-4 sm:pb-0 sm:pr-6" : ""}`}
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                    {spec.label}
-                  </p>
-                  <p className="text-sm font-bold text-primary mt-1 leading-snug">
-                    {spec.value}
-                  </p>
+      {/* Operational Specs Bar */}
+      <section className="bg-white border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent mb-4">
+            {service.specsTitle}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {service.specs.map((spec) => (
+              <div
+                key={spec.label}
+                className="rounded-xl border border-border/80 bg-background/70 px-4 py-3.5"
+              >
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  {spec.label}
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Main Scope + Capabilities + Side Photo & Ideal Shippers */}
-      <section className="py-16 md:py-20 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left: Overview & Hairline-Divided Capabilities */}
-            <div className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#c41717] mb-2">
-                Service Scope
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight leading-[1.15]">
-                {service.overviewTitle}
-              </h2>
-              <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-                {service.leadSummary}
-              </p>
-
-              <div className="mt-10">
-                <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-primary pb-3 border-b border-border">
-                  What We Handle
-                </h3>
-                <div className="grid sm:grid-cols-2 gap-x-8 divide-y sm:divide-y-0">
-                  {service.capabilities.map((cap) => (
-                    <div key={cap.title} className="py-5 sm:border-b border-border/80">
-                      <h4 className="text-[15px] font-bold text-primary mb-1.5">
-                        {cap.title}
-                      </h4>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {cap.desc}
-                      </p>
-                    </div>
-                  ))}
+                <div className="mt-1 text-sm font-bold text-primary leading-snug">
+                  {spec.value}
                 </div>
               </div>
-            </div>
-
-            {/* Right: Operational Photography, Ideal Shippers & Direct Commercial Desk */}
-            <aside className="lg:col-span-5 space-y-6">
-              {primaryPhoto && (
-                <div className="rounded-lg overflow-hidden border border-border bg-primary aspect-[16/10]">
-                  <img
-                    src={primaryPhoto}
-                    alt={`${service.title} operations`}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              )}
-
-              <div className="bg-white border border-border rounded-lg p-6">
-                <h3 className="text-base font-extrabold text-primary mb-4">
-                  Who Uses This Service
-                </h3>
-                <ul className="space-y-3">
-                  {service.idealFor.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/85 leading-relaxed">
-                      <Check className="w-4 h-4 text-[#c41717] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 pt-5 border-t border-border flex flex-col sm:flex-row gap-2.5">
-                  <Link
-                    to={quoteHref}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-accent hover:bg-[#be1818] text-white px-4 py-2.5 rounded-md font-bold text-sm transition-colors"
-                  >
-                    {service.ctaLabel}
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                  <a
-                    href={CONTACT_INFO.phoneHref}
-                    onClick={() => trackEvent("phone_click", { location: `service_${service.slug}` })}
-                    className="inline-flex items-center justify-center gap-1.5 border border-border hover:border-primary text-primary px-4 py-2.5 rounded-md font-semibold text-sm transition-colors tabular-nums"
-                  >
-                    <Phone className="w-4 h-4 text-accent" aria-hidden="true" />
-                    {CONTACT_INFO.phoneDisplay}
-                  </a>
-                </div>
-              </div>
-            </aside>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Clean Horizontal 4-Step Execution Process */}
-      {service.workflow?.length > 0 && (
-        <section className="py-16 bg-white border-t border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <SectionHeading
-              label="Process"
-              title={`How ${service.shortTitle} Moves With Tact Freight`}
-            />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {service.workflow.map((step, idx) => (
-                <div key={step.title} className="border-t-2 border-accent pt-4">
-                  <p className="text-xs font-bold text-muted-foreground tabular-nums mb-1.5">
-                    Step 0{idx + 1}
-                  </p>
-                  <h3 className="text-base font-extrabold text-primary mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Strategic Overview + Who Benefits */}
+      <section className="py-20 md:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-start">
+            <Reveal>
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent mb-3">
+                <span className="w-5 h-[2px] bg-accent rounded-full" aria-hidden="true" />
+                Operational Scope
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight leading-[1.15]">
+                {service.leadTitle}
+              </h2>
+              <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
+                {service.leadSummary}
+              </p>
 
-      {/* Optional Service-Specific Section (e.g. Sea Freight Shipping Lines Strip) */}
+              <div className="mt-8 flex flex-wrap gap-3.5">
+                <Link
+                  to={`/quote?service=${service.quoteValue}`}
+                  className="group inline-flex items-center gap-2 rounded-xl bg-accent hover:bg-accent/90 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-accent/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/35"
+                >
+                  {service.ctaLabel}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                </Link>
+                <a
+                  href={CONTACT_INFO.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-white hover:border-accent/40 px-5 py-3.5 text-sm font-semibold text-primary transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-accent" aria-hidden="true" />
+                  Call {CONTACT_INFO.phoneDisplay}
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80}>
+              <div className="rounded-2xl border border-border bg-white p-6 sm:p-8 shadow-sm">
+                <div className="flex items-center gap-2.5 mb-5">
+                  <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center">
+                    <ShieldCheck className="w-5 h-5 text-accent" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-lg font-bold text-primary">Built For Businesses Like Yours</h3>
+                </div>
+                <ul className="space-y-3.5">
+                  {service.idealFor.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm sm:text-[15px] text-muted-foreground">
+                      <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true" />
+                      <span className="leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Service Capabilities Grid */}
+      <section className="py-20 md:py-24 bg-white border-y border-border/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <SectionHeading
+            label={`${service.shortTitle} Capabilities`}
+            title={`What Our ${service.shortTitle} Desk Covers`}
+            description={`Structured operational controls built for commercial accuracy and dependable turnaround.`}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {service.capabilities.map((cap, i) => (
+              <Reveal
+                key={cap.title}
+                delay={i * 50}
+                className="group rounded-2xl border border-border/80 bg-background/50 p-6 sm:p-7 hover:bg-white hover:border-accent/30 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <span className="h-[3px] w-8 bg-accent rounded-full group-hover:w-12 transition-all duration-300" aria-hidden="true" />
+                  <span className="text-xs font-bold text-muted-foreground tabular-nums">
+                    0{i + 1}
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-primary mb-2.5 group-hover:text-accent transition-colors">
+                  {cap.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{cap.desc}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Step-by-Step Operational Workflow */}
+      <section className="py-20 md:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <SectionHeading
+            label="Execution Process"
+            title={service.workflowTitle}
+            description="Clear handoffs and proactive communication from booking confirmation through final release."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {service.workflow.map((item, i) => (
+              <Reveal
+                key={item.step}
+                delay={i * 60}
+                className="relative rounded-2xl border border-border bg-white p-6 shadow-sm"
+              >
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-primary text-white font-extrabold text-sm tabular-nums mb-4">
+                  {item.step}
+                </div>
+                <h3 className="text-base font-bold text-primary mb-2">{item.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Optional Service-Specific Rich Module (e.g., Digital Visibility Showcase on Customs) */}
       {extraSection}
 
-      {/* Clean Hairline FAQ Accordion */}
-      {service.faqs?.length > 0 && (
-        <section className="py-16 bg-background border-t border-border">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      {/* Practical FAQs */}
+      {service.faqs && service.faqs.length > 0 && (
+        <section className="py-20 bg-white border-t border-border/70">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <SectionHeading
-              label="FAQ"
+              label="Frequently Asked Questions"
               title={`Common ${service.shortTitle} Questions`}
             />
-            <div className="border-t border-border divide-y divide-border bg-white rounded-lg border px-6">
-              {service.faqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={faq.q}>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      className="w-full py-5 text-left flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+            <div className="space-y-3">
+                {service.faqs.map((faq, idx) => {
+                  const isOpen = openFaq === idx;
+                  const panelId = `service-faq-${service.slug}-${idx}`;
+                  return (
+                    <div
+                      key={faq.q}
+                      className="rounded-2xl border border-border bg-background/60 overflow-hidden"
                     >
-                      <span className="font-bold text-primary text-[15px]">
-                        {faq.q}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-muted-foreground shrink-0 transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-accent" : ""
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    <div className="accordion-content" data-open={isOpen ? "true" : "false"}>
-                      <div>
-                        <p className="pb-5 text-sm text-muted-foreground leading-relaxed">
-                          {faq.a}
-                        </p>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                      >
+                        <span className="font-bold text-primary text-base">{faq.q}</span>
+                        <ChevronDown
+                          className={`w-5 h-5 text-accent shrink-0 transition-transform duration-200 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      <div
+                        id={panelId}
+                        className="accordion-content"
+                        data-open={isOpen ? "true" : "false"}
+                      >
+                        <div>
+                          <p className="px-6 pb-5 pt-1 text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+                            {faq.a}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
             </div>
           </div>
         </section>
       )}
 
-      {/* Compact Related Services */}
+      {/* Related Services Cross-Linking Band */}
       {relatedServices.length > 0 && (
-        <section className="py-14 bg-white border-t border-border">
+        <section className="py-16 bg-background border-t border-border/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="flex items-end justify-between gap-4 mb-7">
-              <h2 className="text-xl font-extrabold text-primary">
-                Frequently Combined With {service.shortTitle}
-              </h2>
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent mb-1.5">
+                  Integrated Logistics
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
+                  Frequently Bundled With {service.shortTitle}
+                </h2>
+              </div>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-1 text-sm font-bold text-[#c41717] hover:underline shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
               >
-                All 8 services
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                View all 8 services <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -237,17 +258,20 @@ export default function ServiceTemplate({ service, extraSection = null }) {
                 <Link
                   key={rel.slug}
                   to={rel.path}
-                  className="group rounded-lg border border-border bg-background/50 hover:bg-white hover:border-accent/50 p-5 transition-all"
+                  className="group rounded-2xl border border-border bg-white p-6 hover:border-accent/35 hover:shadow-lg transition-all"
                 >
-                  <h3 className="text-base font-extrabold text-primary group-hover:text-accent transition-colors mb-1.5">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent mb-2">
+                    {rel.category}
+                  </p>
+                  <h3 className="text-lg font-bold text-primary group-hover:text-accent transition-colors mb-2">
                     {rel.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                     {rel.cardDesc}
                   </p>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-[#c41717]">
-                    View service
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                    Explore {rel.shortTitle}
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                   </span>
                 </Link>
               ))}
@@ -256,7 +280,7 @@ export default function ServiceTemplate({ service, extraSection = null }) {
         </section>
       )}
 
-      <CTASection />
+      <CTASection defaultService={service.quoteValue} />
     </>
   );
 }

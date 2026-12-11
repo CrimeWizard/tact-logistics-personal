@@ -28,7 +28,7 @@ const contactItems = [
   },
   {
     icon: Mail,
-    label: "Email",
+    label: "Operations & Commercial Email",
     value: CONTACT_INFO.email,
     href: CONTACT_INFO.emailHref,
     event: "email_click",
@@ -134,75 +134,64 @@ export default function Contact() {
     }
   };
 
-  const resetForm = () => {
-    setSubmitted(false);
-    setError(null);
-    setFieldErrors({});
-    setTurnstileToken("");
-    setTurnstileResetKey((k) => k + 1);
-    submissionIdRef.current =
-      typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `c-${Date.now()}`;
-    setForm(INITIAL_FORM);
-  };
-
   return (
     <>
       <PageHero
-        eyebrow="Contact"
+        eyebrow="Cairo Headquarters"
         title="Contact Tact Freight"
-        subtitle="Speak with our Nasr City, Cairo operations and commercial desk regarding freight forwarding, Egyptian customs clearance, or agency partnerships."
+        subtitle="Connect with our Nasr City, Cairo operations and commercial team for inquiries, overseas agency cooperation, or shipment support."
         image={HERO_IMG}
         breadcrumb="Contact Us"
       />
 
-      <section className="py-14 pb-24 sm:py-16 bg-background">
+      <section className="py-16 pb-28 sm:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            {/* Left: Cairo Office & Direct Shortcuts */}
-            <div className="lg:col-span-5 space-y-5">
-              <div className="bg-white border border-border rounded-lg p-6">
-                <h2 className="text-xl font-extrabold text-primary mb-2">
-                  Cairo Office &amp; Direct Desk
-                </h2>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                  Contact us directly for shipment inquiries, customs documentation questions, or international agent cooperation.
-                </p>
+          <div className="grid lg:grid-cols-[0.95fr_1.25fr] gap-10 lg:gap-14 items-start">
+            {/* Left Contact Directory */}
+            <div>
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent mb-3">
+                <span className="w-5 h-[2px] bg-accent rounded-full" aria-hidden="true" />
+                Get in Touch
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight mb-4">
+                Speak Directly With Our Cairo Team
+              </h2>
+              <p className="text-base text-muted-foreground mb-8 leading-relaxed">
+                Reach Tact Freight through the channel that suits you best, or send us a message and our team will respond within one business day.
+              </p>
 
-                <div className="divide-y divide-border border-t border-border">
-                  {contactItems.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        target={item.external ? "_blank" : undefined}
-                        rel={item.external ? "noopener noreferrer" : undefined}
-                        onClick={() => item.event && trackEvent(item.event, { location: "contact_page" })}
-                        className="flex items-start gap-3 py-4 group"
-                      >
-                        <Icon className="w-4 h-4 text-[#c41717] shrink-0 mt-1" aria-hidden="true" />
-                        <div>
-                          <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
-                            {item.label}
-                          </div>
-                          <div className="text-sm font-bold text-primary group-hover:text-accent transition-colors mt-0.5 tabular-nums">
-                            {item.value}
-                          </div>
-                        </div>
-                      </a>
-                    );
-                  })}
-                </div>
+              <div className="space-y-3.5 mb-8">
+                {contactItems.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    onClick={item.event ? () => trackEvent(item.event, { location: "contact_page" }) : undefined}
+                    className="flex items-start gap-4 group rounded-2xl border border-border bg-white p-4 shadow-sm transition-all hover:border-accent/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-accent/10 group-hover:bg-accent flex items-center justify-center flex-shrink-0 transition-colors">
+                      <item.icon className="w-5 h-5 text-accent group-hover:text-white transition-colors" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-primary mb-0.5">{item.label}</h3>
+                      <p className="text-sm sm:text-[15px] text-muted-foreground group-hover:text-accent transition-colors break-words">
+                        {item.value}
+                      </p>
+                    </div>
+                  </a>
+                ))}
               </div>
 
-              <div className="rounded-lg bg-primary text-white p-6 border-t-[3px] border-accent space-y-3">
-                <h3 className="text-base font-extrabold text-white">Looking for a Freight Rate or Shipment Status?</h3>
-                <div className="flex flex-wrap gap-3 pt-1">
+              {/* Helpful routing shortcuts */}
+              <div className="rounded-2xl bg-primary text-white p-6 space-y-4">
+                <h3 className="text-base font-extrabold text-white">Looking for Something Specific?</h3>
+                <div className="flex flex-col sm:flex-row gap-2.5">
                   <Link
                     to="/quote"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-accent hover:bg-[#be1818] px-4 py-2 text-xs font-bold text-white transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent hover:bg-accent/90 px-4 py-2.5 text-xs font-bold text-white transition-colors"
                   >
-                    Request a Quote
+                    Request a Freight Quote
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                   <a
@@ -210,7 +199,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent("tracking_click", { location: "contact_page" })}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-white/25 hover:border-white px-4 py-2 text-xs font-bold text-white transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 px-4 py-2.5 text-xs font-bold text-white transition-colors"
                   >
                     Open {TRACKING_ENTRY.label}
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -219,48 +208,45 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Right: Hardened 7-Col Contact Form */}
-            <div ref={formRef} className="lg:col-span-7">
-              <div className="bg-white border border-border rounded-lg p-6 sm:p-8 shadow-sm">
+            {/* Right: Hardened Contact Form (Preserves Exact 7-Col API Schema) */}
+            <div>
+              <div
+                className="bg-white border border-border rounded-3xl p-6 sm:p-8 md:p-10 shadow-sm"
+                ref={formRef}
+              >
                 {submitted ? (
-                  <div className="text-center py-8">
-                    <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-4" aria-hidden="true" />
+                  <div className="text-center py-8" role="status" aria-live="polite">
+                    <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
+                      <CheckCircle2 className="w-8 h-8 text-emerald-600" aria-hidden="true" />
+                    </div>
                     <h2 className="text-2xl font-extrabold text-primary mb-2">Message Sent</h2>
-                    <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed mb-6">
-                      Thank you for contacting Tact Freight. Our Cairo team has received your inquiry and will follow up promptly.
+                    <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
+                      Thank you for reaching out to Tact Freight. Our team will get back to you within one business day.
                     </p>
-                    <Button onClick={resetForm} variant="outline" className="rounded-md">
-                      Send Another Message
-                    </Button>
                   </div>
                 ) : (
                   <>
-                    <div className="mb-6 pb-5 border-b border-border">
-                      <h2 className="text-xl sm:text-2xl font-extrabold text-primary">
-                        Send Us a Message
-                      </h2>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        Fields marked * are required.
-                      </p>
+                    <div className="mb-6">
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                        Direct Message
+                      </span>
+                      <h2 className="text-2xl font-extrabold text-primary mt-1">Send Us a Message</h2>
                     </div>
 
                     {error && (
-                      <div
-                        role="alert"
-                        className="mb-5 p-4 bg-red-50 border border-red-200 rounded-md text-red-800 text-sm font-medium"
-                      >
+                      <div role="alert" className="mb-5 p-3.5 bg-red-50 border border-red-200 rounded-xl text-red-800 text-sm font-medium">
                         {error}
                       </div>
                     )}
 
-                    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                      {/* Honeypot */}
+                    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                      {/* Honeypot field */}
                       <div className="hidden" aria-hidden="true">
                         <label htmlFor="contact-website-url">Website</label>
                         <input
                           id="contact-website-url"
-                          type="text"
                           name="website_url"
+                          type="text"
                           tabIndex={-1}
                           autoComplete="off"
                           value={form.website_url}
@@ -269,14 +255,14 @@ export default function Contact() {
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-1.5">
+                        <div className="space-y-2">
                           <label htmlFor="contact-full-name" className="block text-sm font-semibold text-primary">
                             Full Name *
                           </label>
                           <Input
                             id="contact-full-name"
-                            className="h-11 rounded-md bg-white"
-                            placeholder="Your full name"
+                            className="h-11 rounded-xl"
+                            placeholder="Enter your full name"
                             autoComplete="name"
                             maxLength={120}
                             aria-invalid={Boolean(fieldErrors.full_name)}
@@ -286,13 +272,13 @@ export default function Contact() {
                           />
                           {fieldErrors.full_name && <p className="text-xs text-red-700">{fieldErrors.full_name}</p>}
                         </div>
-                        <div className="space-y-1.5">
+                        <div className="space-y-2">
                           <label htmlFor="contact-email" className="block text-sm font-semibold text-primary">
-                            Work Email *
+                            Email *
                           </label>
                           <Input
                             id="contact-email"
-                            className="h-11 rounded-md bg-white"
+                            className="h-11 rounded-xl"
                             placeholder="name@company.com"
                             type="email"
                             autoComplete="email"
@@ -307,49 +293,47 @@ export default function Contact() {
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-1.5">
+                        <div className="space-y-2">
                           <label htmlFor="contact-phone" className="block text-sm font-semibold text-primary">
-                            Phone / WhatsApp
+                            Phone
                           </label>
                           <Input
                             id="contact-phone"
-                            className="h-11 rounded-md bg-white"
-                            placeholder="+20 10 ... or direct line"
+                            className="h-11 rounded-xl"
+                            placeholder="Add a phone number"
                             autoComplete="tel"
                             inputMode="tel"
                             maxLength={40}
-                            aria-invalid={Boolean(fieldErrors.phone)}
                             value={form.phone}
                             onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           />
-                          {fieldErrors.phone && <p className="text-xs text-red-700">{fieldErrors.phone}</p>}
                         </div>
-                        <div className="space-y-1.5">
+                        <div className="space-y-2">
                           <label htmlFor="contact-company" className="block text-sm font-semibold text-primary">
-                            Company Name
+                            Company
                           </label>
                           <Input
                             id="contact-company"
-                            className="h-11 rounded-md bg-white"
-                            placeholder="Company or agency name"
+                            className="h-11 rounded-xl"
+                            placeholder="Company name"
                             autoComplete="organization"
-                            maxLength={120}
+                            maxLength={150}
                             value={form.company}
                             onChange={(e) => setForm({ ...form, company: e.target.value })}
                           />
                         </div>
                       </div>
 
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         <label htmlFor="contact-message" className="block text-sm font-semibold text-primary">
                           Message *
                         </label>
                         <Textarea
                           id="contact-message"
-                          className="rounded-md bg-white min-h-[120px]"
-                          placeholder="How can our team assist with your shipment, customs clearance, or agency inquiry?"
                           rows={5}
-                          maxLength={2000}
+                          className="rounded-xl"
+                          placeholder="Tell us how we can assist your business..."
+                          maxLength={2500}
                           aria-invalid={Boolean(fieldErrors.message)}
                           value={form.message}
                           onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -363,7 +347,7 @@ export default function Contact() {
                       <Button
                         type="submit"
                         disabled={sending}
-                        className="w-full h-11 rounded-md bg-accent hover:bg-[#be1818] text-white font-bold text-sm transition-colors"
+                        className="w-full h-12 rounded-xl bg-accent hover:bg-accent/90 text-white font-bold text-base shadow-lg shadow-accent/25"
                       >
                         {sending ? (
                           "Sending..."
@@ -376,7 +360,7 @@ export default function Contact() {
                       </Button>
 
                       <p className="text-xs text-muted-foreground leading-relaxed">
-                        Information submitted here is used solely by Tact Freight to respond to your inquiry.
+                        Information submitted through this form is used solely by Tact Freight to respond to your inquiry.
                       </p>
                     </form>
                   </>

@@ -1,17 +1,24 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import PageHero from "../components/shared/PageHero";
-import CustomSelect from "../components/shared/CustomSelect";
 import TurnstileWidget, { isTurnstileEnabled } from "../components/shared/TurnstileWidget";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowRight, CheckCircle2, Mail, Phone, Send } from "lucide-react";
+import CustomSelect from "../components/shared/CustomSelect";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Mail,
+  Phone,
+  Send,
+  ShieldCheck,
+} from "lucide-react";
 import { CONTACT_INFO, TRACKING_ENTRY } from "../data/siteConfig";
 import { trackEvent } from "../lib/analytics";
 
 const HERO_IMG = "/service-images/optimized/sea-freight-strip.webp";
-const HERO_IMG_MOBILE = "/service-images/optimized/sea-freight-strip-mobile.webp";
 
 const serviceOptions = [
   { value: "sea_freight", label: "Sea Freight" },
@@ -145,66 +152,40 @@ export default function Quote() {
     }
   };
 
-  const resetQuote = () => {
-    setSubmitted(false);
-    setError(null);
-    setFieldErrors({});
-    setTurnstileToken("");
-    setTurnstileResetKey((k) => k + 1);
-    submissionIdRef.current =
-      typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `q-${Date.now()}`;
-    setForm({
-      full_name: "",
-      company: "",
-      email: "",
-      phone: "",
-      service_type: "",
-      origin: "",
-      destination: "",
-      cargo_description: "",
-      message: "",
-      website_url: "",
-    });
-  };
-
   if (submitted) {
     return (
       <>
         <PageHero
           eyebrow="Commercial Desk"
-          title="Quote Request Received"
-          subtitle="Thank you for reaching out to Tact Freight."
+          title="Request a Freight Quote"
+          subtitle="Tailored B2B freight forwarding and Egyptian customs clearance quotations."
           image={HERO_IMG}
-          mobileImage={HERO_IMG_MOBILE}
           breadcrumb="Request a Quote"
         />
-        <section ref={topRef} className="py-20 bg-background">
-          <div className="max-w-xl mx-auto px-4 sm:px-6 text-center bg-white border border-border rounded-lg p-8 sm:p-10 shadow-sm">
-            <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-4" aria-hidden="true" />
-            <h2 className="text-2xl font-extrabold text-primary mb-2">
-              Your Request Is With Our Cairo Desk
-            </h2>
-            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-7">
-              Our freight and customs team will review your route and cargo profile and follow up directly. For urgent shipments, call{" "}
-              <a href={CONTACT_INFO.phoneHref} className="font-bold text-primary hover:text-accent tabular-nums">
-                {CONTACT_INFO.phoneDisplay}
-              </a>{" "}
-              or email{" "}
-              <a href={CONTACT_INFO.emailHref} className="font-bold text-primary hover:text-accent">
-                {CONTACT_INFO.email}
-              </a>.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Button onClick={resetQuote} variant="outline" className="rounded-md px-5">
-                Submit Another Request
-              </Button>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-1.5 rounded-md bg-accent hover:bg-[#be1818] px-5 py-2 text-sm font-bold text-white transition-colors"
-              >
-                Explore Services
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
+        <section className="py-24 bg-background" ref={topRef}>
+          <div className="max-w-xl mx-auto px-6 text-center" role="status" aria-live="polite">
+            <div className="rounded-3xl border border-border bg-white p-10 shadow-lg">
+              <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-6">
+                <CheckCircle2 className="w-10 h-10 text-emerald-600" aria-hidden="true" />
+              </div>
+              <h2 className="text-2xl font-extrabold text-primary mb-3">Quote Request Submitted</h2>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Thank you for contacting Tact Freight. Our commercial team will review your shipment details and respond within one business day.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white hover:bg-primary/90 transition-colors"
+                >
+                  Explore Services
+                </Link>
+                <a
+                  href={CONTACT_INFO.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-bold text-primary hover:border-accent/40 transition-colors"
+                >
+                  Urgent? Call {CONTACT_INFO.phoneDisplay}
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -217,43 +198,43 @@ export default function Quote() {
       <PageHero
         eyebrow="Commercial Desk"
         title="Request a Freight Quote"
-        subtitle="Share your service mode, route, and cargo details. Partial specs are welcome and our Cairo team will follow up directly."
+        subtitle="Tell us your route, service mode, and cargo profile—our Cairo commercial desk will prepare a practical shipping option."
         image={HERO_IMG}
-        mobileImage={HERO_IMG_MOBILE}
+        mobileImage="/service-images/optimized/sea-freight-strip-mobile.webp"
         breadcrumb="Request a Quote"
       />
 
-      <section className="py-14 pb-24 sm:py-16 bg-background">
+      <section className="py-16 pb-28 sm:py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid lg:grid-cols-[1.35fr_0.65fr] gap-8 items-start">
-            {/* Main Quotation Form (Exact 11-Col Sheets Contract Preserved) */}
-            <div className="bg-white border border-border rounded-lg p-6 sm:p-8 shadow-sm">
-              <div className="mb-6 pb-5 border-b border-border">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-primary">
-                  Shipment &amp; Contact Details
+          <div className="grid lg:grid-cols-[1.35fr_0.65fr] gap-8 lg:gap-10 items-start">
+            {/* Left: Main Hardened Quotation Form (Preserves Exact 11-Col API Schema) */}
+            <div className="bg-white border border-border rounded-3xl p-6 sm:p-8 md:p-10 shadow-sm">
+              <div className="mb-7">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                  Shipment Details
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-primary mt-1.5">
+                  Tell Us About Your Cargo
                 </h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Fields marked * are required. Our specialists will clarify dimensions, HS code, or Incoterms if needed.
+                <p className="text-sm sm:text-base text-muted-foreground mt-2">
+                  Partial cargo details are welcome — our Cairo specialists will clarify any remaining specs directly.
                 </p>
               </div>
 
               {error && (
-                <div
-                  role="alert"
-                  className="mb-6 p-4 bg-red-50 border border-red-200 rounded-md text-red-800 text-sm font-medium"
-                >
+                <div role="alert" className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-800 text-sm font-medium">
                   {error}
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                {/* Honeypot */}
+              <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+                {/* Honeypot field */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="quote-website-url">Website</label>
                   <input
                     id="quote-website-url"
-                    type="text"
                     name="website_url"
+                    type="text"
                     tabIndex={-1}
                     autoComplete="off"
                     value={form.website_url}
@@ -261,34 +242,15 @@ export default function Quote() {
                   />
                 </div>
 
-                {/* Single Custom Branded Service Selector */}
-                <div className="space-y-1.5">
-                  <span id="quote-service-label" className="block text-sm font-semibold text-primary">
-                    Service Required *
-                  </span>
-                  <CustomSelect
-                    id="quote-service"
-                    labelId="quote-service-label"
-                    value={form.service_type}
-                    onChange={selectService}
-                    options={serviceOptions}
-                    placeholder="Select a freight or customs service"
-                    hasError={Boolean(fieldErrors.service_type)}
-                  />
-                  {fieldErrors.service_type && (
-                    <p className="text-xs text-red-700 font-medium">{fieldErrors.service_type}</p>
-                  )}
-                </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <label htmlFor="quote-full-name" className="block text-sm font-semibold text-primary">
                       Full Name *
                     </label>
                     <Input
                       id="quote-full-name"
-                      className="h-11 rounded-md bg-white"
-                      placeholder="Your full name"
+                      className="h-11 rounded-xl"
+                      placeholder="Enter your full name"
                       autoComplete="name"
                       maxLength={120}
                       aria-invalid={Boolean(fieldErrors.full_name)}
@@ -298,16 +260,16 @@ export default function Quote() {
                     />
                     {fieldErrors.full_name && <p className="text-xs text-red-700">{fieldErrors.full_name}</p>}
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <label htmlFor="quote-company" className="block text-sm font-semibold text-primary">
-                      Company Name
+                      Company
                     </label>
                     <Input
                       id="quote-company"
-                      className="h-11 rounded-md bg-white"
-                      placeholder="Company or organization"
+                      className="h-11 rounded-xl"
+                      placeholder="Enter company name"
                       autoComplete="organization"
-                      maxLength={120}
+                      maxLength={150}
                       value={form.company}
                       onChange={(e) => setForm({ ...form, company: e.target.value })}
                     />
@@ -315,13 +277,13 @@ export default function Quote() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <label htmlFor="quote-email" className="block text-sm font-semibold text-primary">
                       Work Email *
                     </label>
                     <Input
                       id="quote-email"
-                      className="h-11 rounded-md bg-white"
+                      className="h-11 rounded-xl"
                       placeholder="name@company.com"
                       type="email"
                       autoComplete="email"
@@ -333,47 +295,64 @@ export default function Quote() {
                     />
                     {fieldErrors.email && <p className="text-xs text-red-700">{fieldErrors.email}</p>}
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <label htmlFor="quote-phone" className="block text-sm font-semibold text-primary">
                       Phone / WhatsApp
                     </label>
                     <Input
                       id="quote-phone"
-                      className="h-11 rounded-md bg-white"
-                      placeholder="+20 10 ... or direct line"
+                      className="h-11 rounded-xl"
+                      placeholder="Add a direct phone number"
                       autoComplete="tel"
                       inputMode="tel"
                       maxLength={40}
-                      aria-invalid={Boolean(fieldErrors.phone)}
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     />
-                    {fieldErrors.phone && <p className="text-xs text-red-700">{fieldErrors.phone}</p>}
                   </div>
                 </div>
 
+                <div className="space-y-2">
+                  <span id="quote-service-label" className="block text-sm font-semibold text-primary">
+                    Service Needed *
+                  </span>
+                  <CustomSelect
+                    id="quote-service"
+                    labelId="quote-service-label"
+                    value={form.service_type}
+                    onChange={selectService}
+                    options={serviceOptions}
+                    placeholder="Select the service you need"
+                    hasError={Boolean(fieldErrors.service_type)}
+                    triggerClassName="bg-white"
+                  />
+                  {fieldErrors.service_type && (
+                    <p className="text-xs text-red-700">{fieldErrors.service_type}</p>
+                  )}
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <label htmlFor="quote-origin" className="block text-sm font-semibold text-primary">
                       Origin (City / Port / Airport)
                     </label>
                     <Input
                       id="quote-origin"
-                      className="h-11 rounded-md bg-white"
-                      placeholder="e.g. Shanghai, Hamburg, Dubai"
+                      className="h-11 rounded-xl"
+                      placeholder="e.g. Shanghai, Hamburg, Jebel Ali"
                       maxLength={120}
                       value={form.origin}
                       onChange={(e) => setForm({ ...form, origin: e.target.value })}
                     />
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <label htmlFor="quote-destination" className="block text-sm font-semibold text-primary">
                       Destination (City / Port / Airport)
                     </label>
                     <Input
                       id="quote-destination"
-                      className="h-11 rounded-md bg-white"
-                      placeholder="e.g. Alexandria Port, Cairo Airport"
+                      className="h-11 rounded-xl"
+                      placeholder="e.g. Alexandria, Sokhna, Cairo Airport"
                       maxLength={120}
                       value={form.destination}
                       onChange={(e) => setForm({ ...form, destination: e.target.value })}
@@ -381,30 +360,31 @@ export default function Quote() {
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <label htmlFor="quote-cargo" className="block text-sm font-semibold text-primary">
-                    Cargo Description &amp; Dimensions
+                    Cargo Description
                   </label>
-                  <Input
+                  <Textarea
                     id="quote-cargo"
-                    className="h-11 rounded-md bg-white"
-                    placeholder="e.g. 2x40' HC automotive spare parts, or 850 kg air cargo"
-                    maxLength={500}
+                    rows={3}
+                    className="rounded-xl"
+                    placeholder="Commodity, container size (20'/40'HC) or LCL volume/weight, number of packages"
+                    maxLength={1500}
                     value={form.cargo_description}
                     onChange={(e) => setForm({ ...form, cargo_description: e.target.value })}
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <label htmlFor="quote-message" className="block text-sm font-semibold text-primary">
-                    Additional Notes (Optional)
+                    Additional Details
                   </label>
                   <Textarea
                     id="quote-message"
-                    className="rounded-md bg-white min-h-[100px]"
-                    placeholder="Target readiness date, Incoterms (FOB/CIF/EXW/DAP), customs clearance or trucking requirements..."
-                    rows={4}
-                    maxLength={2000}
+                    rows={3}
+                    className="rounded-xl"
+                    placeholder="Target readiness date, Incoterms (FOB/EXW/CIF), customs clearance, or special handling needs"
+                    maxLength={2500}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                   />
@@ -415,7 +395,7 @@ export default function Quote() {
                 <Button
                   type="submit"
                   disabled={sending}
-                  className="w-full h-11 rounded-md bg-accent hover:bg-[#be1818] text-white font-bold text-sm transition-colors"
+                  className="w-full h-12 rounded-xl bg-accent hover:bg-accent/90 text-white font-bold text-base shadow-lg shadow-accent/25 transition-all"
                 >
                   {sending ? (
                     "Submitting..."
@@ -428,72 +408,94 @@ export default function Quote() {
                 </Button>
 
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Information submitted here is used solely by Tact Freight to prepare and respond to your quotation request.
+                  Information submitted through this form is used solely by Tact Freight to prepare and respond to your quotation request.
                 </p>
               </form>
             </div>
 
-            {/* Concise Direct Contact & Process Sidebar */}
+            {/* Right: Commercial Confidence & Urgent Escalation Sidebar */}
             <aside className="space-y-5">
-              <div className="rounded-lg bg-primary text-white p-6 border-t-[3px] border-accent">
-                <h3 className="text-base font-extrabold text-white mb-4">What Happens Next</h3>
-                <ul className="space-y-4 text-sm">
-                  <li className="border-b border-white/10 pb-3.5">
-                    <p className="font-bold text-white">1. Commercial Review</p>
-                    <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                      Our Cairo desk reviews your trade lane, equipment needs, and Egyptian port requirements.
-                    </p>
-                  </li>
-                  <li className="border-b border-white/10 pb-3.5">
-                    <p className="font-bold text-white">2. Clear Routing &amp; Quote</p>
-                    <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                      We follow up with a clear shipping option or confirm any missing HS code or dimension specs.
-                    </p>
-                  </li>
-                  <li>
-                    <p className="font-bold text-white">3. Execution &amp; Tracking</p>
-                    <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                      Active corporate clients follow clearances, documents, and statements inside Tact Tracking.
-                    </p>
-                  </li>
-                </ul>
+              <div className="rounded-3xl bg-primary text-white p-6 sm:p-7 shadow-xl">
+                <div className="flex items-center gap-2.5 mb-5">
+                  <ShieldCheck className="w-5 h-5 text-accent-bright" aria-hidden="true" />
+                  <h3 className="text-lg font-extrabold text-white">What Happens Next</h3>
+                </div>
+                <ol className="space-y-4">
+                  {[
+                    {
+                      step: "01",
+                      title: "Commercial Desk Review",
+                      text: "Our desk reviews your route, cargo type, and port requirements.",
+                    },
+                    {
+                      step: "02",
+                      title: "Tailored Option",
+                      text: "We return a clear shipping quote or clarify any missing specs quickly.",
+                    },
+                    {
+                      step: "03",
+                      title: "Booking & Tracking",
+                      text: "Once confirmed, follow milestones and documents inside Tact Tracking.",
+                    },
+                  ].map((item) => (
+                    <li key={item.step} className="flex items-start gap-3">
+                      <span className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center text-xs font-extrabold text-white shrink-0 tabular-nums shadow-sm shadow-accent/30">
+                        {item.step}
+                      </span>
+                      <div>
+                        <p className="text-sm font-bold text-white">{item.title}</p>
+                        <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{item.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
 
-              <div className="rounded-lg border border-border bg-white p-6 space-y-3">
-                <h3 className="text-sm font-extrabold text-primary">Need Urgent Support?</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Reach our Nasr City, Cairo operations desk directly for urgent air cargo or port clearance.
+              <div className="rounded-3xl border border-border bg-white p-6 shadow-sm space-y-4">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                  <Clock className="w-4 h-4" aria-hidden="true" />
+                  Urgent Air or Port Clearance?
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  For time-critical cargo or immediate customs support, contact our Cairo operations desk directly.
                 </p>
-                <div className="space-y-2 pt-1">
+                <div className="space-y-2.5 pt-1">
                   <a
                     href={CONTACT_INFO.phoneHref}
                     onClick={() => trackEvent("phone_click", { location: "quote_sidebar" })}
-                    className="flex items-center gap-2.5 text-sm font-bold text-primary hover:text-accent transition-colors tabular-nums"
+                    className="flex items-center gap-3 rounded-xl border border-border bg-background hover:border-accent/40 px-4 py-3 text-sm font-bold text-primary transition-colors tabular-nums"
                   >
-                    <Phone className="w-4 h-4 text-[#c41717]" aria-hidden="true" />
+                    <Phone className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
                     {CONTACT_INFO.phoneDisplay}
                   </a>
                   <a
                     href={CONTACT_INFO.emailHref}
                     onClick={() => trackEvent("email_click", { location: "quote_sidebar" })}
-                    className="flex items-center gap-2.5 text-sm font-semibold text-primary hover:text-accent transition-colors break-all"
+                    className="flex items-center gap-3 rounded-xl border border-border bg-background hover:border-accent/40 px-4 py-3 text-sm font-bold text-primary transition-colors break-all"
                   >
-                    <Mail className="w-4 h-4 text-[#c41717]" aria-hidden="true" />
+                    <Mail className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
                     {CONTACT_INFO.email}
                   </a>
                 </div>
-                <div className="pt-3 border-t border-border">
-                  <a
-                    href={TRACKING_ENTRY.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("tracking_click", { location: "quote_sidebar" })}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-portal hover:underline"
-                  >
-                    Already shipping? Open {TRACKING_ENTRY.label}
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                </div>
+              </div>
+
+              <div className="rounded-3xl border border-portal/20 bg-portal/5 p-6">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-portal mb-1.5">
+                  Existing Client or Staff?
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  Access live clearance stages, shared documents, and bilingual statements directly in Tracking.
+                </p>
+                <a
+                  href={TRACKING_ENTRY.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("tracking_click", { location: "quote_sidebar" })}
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-portal hover:underline"
+                >
+                  Open {TRACKING_ENTRY.label}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
               </div>
             </aside>
           </div>
