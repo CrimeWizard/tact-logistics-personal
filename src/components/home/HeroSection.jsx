@@ -142,8 +142,9 @@ export default function HeroSection() {
 
             {/* Right Desktop Commercial Quick-Quote Starter (overflow-visible so CustomSelect menu extends cleanly) */}
             <div className="hidden lg:block animate-hero-in-delay-2">
-              <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-white/60 shadow-2xl shadow-black/40 overflow-visible">
-                <div className="h-1.5 rounded-t-2xl bg-gradient-to-r from-accent via-accent-bright to-portal" aria-hidden="true" />
+              <div className="rounded-2xl bg-white/95 bg-gradient-to-r from-accent via-accent-bright to-portal bg-no-repeat [background-size:100%_6px] backdrop-blur-md border border-white/60 border-t-transparent shadow-2xl shadow-black/40 overflow-visible">
+                {/* Paint the accent on the rounded card itself; keep dropdown overflow visible. */}
+                <div className="h-1.5" aria-hidden="true" />
                 <div className="p-6 xl:p-7">
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <div>
