@@ -107,7 +107,6 @@
 }
 
 
-.logo-rail[data-paused="true"] .logo-rail-track,
 .logo-rail[data-visible="false"] .logo-rail-track {
   animation-play-state: paused;
 }
@@ -122,25 +121,6 @@
   animation-play-state: paused;
 }
 
-/* Reduced motion preserves the single-row strip and exposes an explicit Play
-   control. Users may scroll manually or opt in to this specific animation. */
-.logo-rail[data-manual="true"] .logo-rail-viewport {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-}
-
-.logo-rail[data-manual="true"] .logo-rail-track {
-  animation: none !important;
-  transform: none !important;
-  will-change: auto;
-}
-
-.logo-rail[data-manual="true"] .logo-rail-duplicate,
-.logo-rail[data-manual="true"] .logo-rail-fade {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -149,8 +129,8 @@
     scroll-behavior: auto !important;
   }
 
-  /* Explicit opt-in applies only to this rail, not other page animations. */
-  .logo-rail[data-motion="play"] .logo-rail-track {
+  /* Keep the original automatic brand marquee; all other reduced-motion rules remain intact. */
+  .logo-rail-track {
     animation-duration: var(--logo-rail-duration, 36s) !important;
     animation-iteration-count: infinite !important;
   }
