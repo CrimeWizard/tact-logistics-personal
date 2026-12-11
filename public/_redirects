@@ -1,4 +1,4 @@
-# Legacy URL redirects
+# Legacy URL redirects (static SSG mode — dist/404.html serves unknown paths with HTTP 404)
 /about-us /about 301
 /about-us/ /about 301
 /contact-us /contact 301
@@ -13,4 +13,3 @@
 /services/custom-clearance/ /services/customs-clearance 301
 /tracking /contact 301
 /tracking/ /contact 301
-/* /index.html 200

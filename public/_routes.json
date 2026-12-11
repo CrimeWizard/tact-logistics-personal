@@ -3,8 +3,10 @@
   "include": ["/*"],
   "exclude": [
     "/assets/*",
+    "/fonts/*",
     "/company-logos/*",
     "/service-images/*",
+    "/og-tact-freight.jpg",
     "/favicon.png",
     "/favicon_old.png",
     "/robots.txt",
