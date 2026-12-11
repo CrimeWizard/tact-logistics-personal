@@ -17,7 +17,7 @@ export const ROUTE_REGISTRY = [
     locale: "en",
     title: "Tact Freight — International Freight Forwarding & Customs Clearance in Egypt",
     description:
-      "Cairo-based international freight forwarding, licensed Egyptian customs clearance (NAFEZA/ACI), sea, air, RoRo, inland, and project logistics backed by live digital shipment visibility.",
+      "Cairo-based international freight forwarding, Egyptian customs clearance, sea, air, RoRo, inland, and project logistics backed by live digital shipment visibility.",
     heroPreload: {
       desktop: "/service-images/optimized/sea-freight-hero.webp",
       mobile: "/service-images/optimized/sea-freight-hero-mobile.webp",
@@ -68,7 +68,7 @@ export const ROUTE_REGISTRY = [
     locale: "en",
     title: "Sea Freight Egypt — FCL, LCL & Specialized Ocean Cargo | Tact Freight",
     description:
-      "Full Container Load (FCL), Less than Container Load (LCL), reefer, and oversized sea freight forwarding through Alexandria, Dekheila, Port Said, Damietta, and Ain Sokhna.",
+      "Full Container Load (FCL), Less than Container Load (LCL), reefer, and oversized sea freight forwarding through Alexandria, Dekheila, and Ain Sokhna.",
     heroPreload: {
       desktop: "/service-images/optimized/sea-freight-hero.webp",
       mobile: "/service-images/optimized/sea-freight-hero-mobile.webp",
@@ -112,7 +112,7 @@ export const ROUTE_REGISTRY = [
     locale: "en",
     title: "Customs Clearance in Egypt — NAFEZA, ACI & Port Brokerage | Tact Freight",
     description:
-      "Licensed Egyptian customs brokerage covering NAFEZA, Sea & Air ACI/ACID, CargoX, GOEIC, and tariff classification across Alexandria, Port Said, Damietta, Sokhna, and Cairo Airport.",
+      "Egyptian customs clearance covering NAFEZA, Sea & Air ACI/ACID, CargoX, GOEIC, and tariff classification across Alexandria, Ain Sokhna, and Cairo Airport.",
     heroPreload: {
       desktop: "/service-images/optimized/customs-clearance-hero.webp",
       mobile: "/service-images/optimized/customs-clearance-hero-mobile.webp",

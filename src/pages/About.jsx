@@ -47,7 +47,7 @@ export default function About() {
       <PageHero
         eyebrow="About Tact Freight"
         title="Established Logistics Execution From Cairo to Global Markets"
-        subtitle="Headquartered in Nasr City, Cairo—combining international freight forwarding, licensed Egyptian customs brokerage, and live digital visibility."
+        subtitle="Headquartered in Nasr City, Cairo, combining international freight forwarding, Egyptian customs clearance, and live digital visibility."
         image={ABOUT_HERO}
         mobileImage={ABOUT_HERO_MOBILE}
         breadcrumb="About Us"
@@ -142,7 +142,7 @@ export default function About() {
             description="Coordinated freight forwarding and customs clearance across Egypt's strategic Mediterranean, Red Sea, and air cargo hubs."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {EGYPT_GATEWAYS.map((gw, i) => {
               const Icon = gw.name.includes("Airport") ? Plane : Anchor;
               return (

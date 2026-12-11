@@ -8,8 +8,8 @@ const FEATURE_IMAGE = "/service-images/optimized/sea-freight-gallery-1.webp";
 const pillars = [
   {
     num: "01",
-    title: "Direct Egyptian Customs",
-    desc: "Licensed NAFEZA, ACI, and CargoX clearance across every major port.",
+    title: "Egyptian Customs Clearance",
+    desc: "NAFEZA, ACI, and customs clearance across Alexandria, Sokhna, and Cairo Airport.",
   },
   {
     num: "02",

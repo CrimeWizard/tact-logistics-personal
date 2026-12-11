@@ -35,7 +35,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-[600px] lg:min-h-[calc(100vh-112px)] flex flex-col justify-center overflow-hidden bg-primary">
+    <section className="relative min-h-[600px] lg:min-h-[calc(100vh-104px)] flex flex-col justify-center overflow-hidden bg-primary">
       {/* High-priority responsive maritime vessel hero backdrop (64 KB on mobile, 231 KB on desktop) */}
       <img
         src={HERO_DESKTOP}
@@ -90,7 +90,7 @@ export default function HeroSection() {
               </h1>
 
               <p className="animate-hero-in-delay-1 mt-5 text-base sm:text-lg text-slate-100 max-w-xl leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
-                Sea, air, RoRo, and licensed NAFEZA customs clearance, coordinated from Cairo to ports worldwide.
+                Sea, air, RoRo, and Egyptian customs clearance, coordinated from Cairo to ports worldwide.
               </p>
 
               {/* Primary & Secondary Commercial CTAs */}

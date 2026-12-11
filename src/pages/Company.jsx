@@ -112,7 +112,7 @@ export default function Company() {
                   Looking for a Dependable Destination Partner in Egypt?
                 </h3>
                 <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                  We cooperate with overseas forwarders on Egyptian customs clearance, DDU/DAP handoffs, port-to-door delivery, and export routing across Alexandria, Port Said, Damietta, Sokhna, and Cairo Airport.
+                  We cooperate with overseas forwarders on Egyptian customs clearance, DDU/DAP handoffs, port-to-door delivery, and export routing across Alexandria, Ain Sokhna, and Cairo Airport.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row md:flex-col gap-3">

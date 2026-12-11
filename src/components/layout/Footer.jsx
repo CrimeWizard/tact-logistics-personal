@@ -81,7 +81,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed mb-7 max-w-sm">
-              International freight forwarding, licensed Egyptian customs clearance, and end-to-end cargo coordination headquartered in Nasr City, Cairo.
+              International freight forwarding, Egyptian customs clearance, and end-to-end cargo coordination headquartered in Nasr City, Cairo.
             </p>
 
             <div className="space-y-3">

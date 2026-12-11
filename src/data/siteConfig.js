@@ -55,8 +55,6 @@ export const CONTACT_INFO = {
 
 export const EGYPT_GATEWAYS = [
   { name: "Alexandria & Dekheila", type: "Mediterranean Sea Ports" },
-  { name: "East & West Port Said", type: "Suez Canal Container & RoRo Hub" },
-  { name: "Damietta Port", type: "Container & General Cargo Gateway" },
   { name: "Ain Sokhna & Suez", type: "Red Sea & Asia-Trade Gateway" },
   { name: "Cairo International Airport", type: "Primary Air Cargo Terminal (CAI)" },
 ];

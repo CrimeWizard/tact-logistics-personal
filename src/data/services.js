@@ -57,7 +57,7 @@ export const SERVICES_CATALOG = [
     specs: [
       { label: "Standard Containers", value: "20' DC · 40' DC · 40' HC" },
       { label: "Specialized Units", value: "Reefer · Open-Top · Flat-Rack" },
-      { label: "Mediterranean Ports", value: "Alexandria · Dekheila · Port Said · Damietta" },
+      { label: "Mediterranean Ports", value: "Alexandria · Dekheila" },
       { label: "Red Sea Gateway", value: "Ain Sokhna & Suez Terminals" },
     ],
     workflowTitle: "How Tact Freight Executes Your Ocean Shipment",
@@ -94,7 +94,7 @@ export const SERVICES_CATALOG = [
       },
       {
         q: "Which Egyptian sea ports do you support?",
-        a: "Alexandria, Dekheila, East & West Port Said, Damietta, and Ain Sokhna / Suez.",
+        a: "Alexandria, Dekheila, and Ain Sokhna / Suez.",
       },
     ],
     relatedSlugs: ["customs-clearance", "inland-transport", "warehousing"],
@@ -202,9 +202,9 @@ export const SERVICES_CATALOG = [
     title: "Customs Clearance",
     shortTitle: "Customs Clearance",
     navDesc: "NAFEZA, ACI & port clearance",
-    category: "Egyptian Brokerage",
-    cardDesc: "Licensed Egyptian brokerage for NAFEZA, ACI, CargoX, and GOEIC.",
-    heroSubtitle: "Disciplined Egyptian customs brokerage across Alexandria, Port Said, Damietta, Sokhna, and Cairo Airport.",
+    category: "Customs & Compliance",
+    cardDesc: "Documentation, compliance, and customs clearance across Egyptian ports and airports.",
+    heroSubtitle: "Disciplined Egyptian customs clearance across Alexandria, Ain Sokhna, and Cairo Airport.",
     heroImage: "/service-images/optimized/customs-clearance-hero.webp",
     heroImageMobile: "/service-images/optimized/customs-clearance-hero-mobile.webp",
     stripImage: "/service-images/optimized/customs-clearance-strip.webp",
@@ -236,7 +236,7 @@ export const SERVICES_CATALOG = [
       },
       {
         title: "Multi-Port & Airport Presence",
-        desc: "Active teams across Alexandria, Port Said, Damietta, Sokhna, and CAI.",
+        desc: "Active teams across Alexandria, Dekheila, Ain Sokhna, and CAI.",
       },
       {
         title: "6-Stage Tracking Visibility",
@@ -246,7 +246,7 @@ export const SERVICES_CATALOG = [
     specsTitle: "Egyptian Customs Scope & Covered Gateways",
     specs: [
       { label: "Regulatory Systems", value: "NAFEZA · Sea & Air ACI · CargoX · GOEIC" },
-      { label: "Sea Port Coverage", value: "Alexandria · Dekheila · Port Said · Damietta · Sokhna" },
+      { label: "Sea Port Coverage", value: "Alexandria · Dekheila · Ain Sokhna · Suez" },
       { label: "Air Cargo Coverage", value: "Cairo International Airport (CAI)" },
       { label: "Client Visibility", value: "Live 6-Stage Milestones + Bilingual Statements" },
     ],
@@ -342,7 +342,7 @@ export const SERVICES_CATALOG = [
     specs: [
       { label: "Equipment Types", value: "Container Chassis · Box Trucks · Flatbed · Lowbed" },
       { label: "Industrial Corridors", value: "10th of Ramadan · 6th of October · Sadat · Borg El Arab" },
-      { label: "Port Connections", value: "Alexandria · Port Said · Damietta · Sokhna · CAI" },
+      { label: "Port Connections", value: "Alexandria · Dekheila · Ain Sokhna · CAI" },
       { label: "Integration", value: "Direct Sync With Customs Release & Empty Return" },
     ],
     workflowTitle: "How Port-to-Factory Delivery Stays on Schedule",
@@ -598,7 +598,7 @@ export const SERVICES_CATALOG = [
       },
       {
         title: "RoRo Terminal Supervision",
-        desc: "On-ground presence at Alexandria and Port Said vehicle terminals.",
+        desc: "On-ground presence at Alexandria and Suez / Sokhna vehicle terminals.",
       },
       {
         title: "Inspection & Securing",
@@ -613,7 +613,7 @@ export const SERVICES_CATALOG = [
     specs: [
       { label: "Cargo Types", value: "Passenger Cars · Commercial Fleets · Heavy Machinery" },
       { label: "Loading Methods", value: "Self-Propelled Drive-On · Towable · Roll-Trailer (MAFI)" },
-      { label: "Egyptian Gateways", value: "Alexandria & Port Said RoRo Terminals" },
+      { label: "Egyptian Gateways", value: "Alexandria & Suez / Sokhna RoRo Terminals" },
       { label: "Bundled Scope", value: "Ocean RoRo + Customs Clearance + Inland Carrier" },
     ],
     workflowTitle: "How Tact Freight Manages RoRo Shipments",

@@ -95,7 +95,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2 text-slate-300 truncate">
             <MapPin className="w-3.5 h-3.5 text-accent-bright shrink-0" aria-hidden="true" />
             <span className="truncate">
-              Cairo HQ · Alexandria · Port Said · Damietta · Ain Sokhna · Cairo Airport
+              Cairo HQ · Alexandria · Ain Sokhna · Cairo Airport
             </span>
           </div>
           <div className="flex items-center gap-5 shrink-0">

@@ -11,7 +11,7 @@ export const ADVANTAGE_PILLARS = [
   },
   {
     title: "Established Egyptian Port Expertise",
-    desc: "Decades of daily operations across Alexandria, Port Said, Damietta, Sokhna, and Cairo Airport.",
+    desc: "Decades of daily operations across Alexandria, Ain Sokhna, and Cairo Airport.",
     image: "/service-images/optimized/professional-credibility.webp",
   },
   {
@@ -151,7 +151,7 @@ export const GLOBAL_TRADE_CORRIDORS = [
     desc: "North, East & West Africa",
     img: "/service-images/optimized/africa-lanes.webp",
     position: "center 35%",
-    detail: "Alexandria · Port Said · Mombasa · Lagos",
+    detail: "Alexandria · Ain Sokhna · Mombasa · Lagos",
   },
   {
     name: "Americas",

@@ -13,7 +13,7 @@ export default function ServicesOverview() {
           <SectionHeading
             label="Core Capabilities"
             title="End-to-End Logistics Solutions"
-            description="From overseas port pickup to Egyptian NAFEZA customs clearance and factory-gate delivery."
+            description="From overseas port pickup to Egyptian customs clearance and factory-gate delivery."
             centered={false}
             className="mb-0"
           />
