@@ -37,7 +37,7 @@ export default function ProjectLogistics() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="bg-card border border-border rounded-xl p-6 hover:shadow-md transition-shadow"
+                className="bg-card border border-border/50 rounded-xl p-6 hover:border-accent/25 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
                 <h3 className="font-semibold text-primary mb-2">{f.title}</h3>
@@ -67,7 +67,7 @@ export default function ProjectLogistics() {
         <div className="absolute inset-0 bg-primary/70" />
         <div className="relative z-10 h-full flex items-center justify-center text-center px-6">
           <div>
-            <p className="text-red-300 text-xs font-bold uppercase tracking-[0.25em] mb-4">Project Specialists</p>
+            <p className="text-accent-bright text-xs font-bold uppercase tracking-[0.25em] mb-4">Project Specialists</p>
             <h2 className="text-3xl md:text-4xl font-bold text-white">Coordinated Heavy-Lift Execution</h2>
           </div>
         </div>
@@ -77,13 +77,13 @@ export default function ProjectLogistics() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {EXTRA_IMGS.map((src, i) => (
-              <div key={i} className="rounded-xl overflow-hidden h-52">
+              <div key={i} className="group rounded-xl overflow-hidden h-52">
                 <img
                   src={src}
                   alt={i === 0 ? "Industrial project cargo handling" : "Specialized inland cargo transport"}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
             ))}

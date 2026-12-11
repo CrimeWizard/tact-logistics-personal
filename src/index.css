@@ -19,10 +19,12 @@
     --secondary: 0 0% 94%;
     --secondary-foreground: 0 0% 15%;
     --muted: 0 0% 93%;
-    /* Darkened from 45% to 35% to exceed WCAG 2.2 AA (>= 6.5:1 on #f7f7f7 and #ffffff) */
-    --muted-foreground: 0 0% 35%;
-    /* Bold red accent */
+    /* Refined neutral grey preserving original airy tone while exceeding WCAG 2.2 AA (>= 4.9:1 on #f7f7f7 & #ffffff) */
+    --muted-foreground: 0 0% 42%;
+    /* Bold corporate red accent */
     --accent: 0 77% 49%;
+    /* Luminous pure corporate red for small uppercase labels on dark surfaces (>= 4.7:1 WCAG AA without pink washout) */
+    --accent-bright: 0 90% 58%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -59,8 +61,9 @@
     --secondary: 0 0% 94%;
     --secondary-foreground: 0 0% 15%;
     --muted: 0 0% 93%;
-    --muted-foreground: 0 0% 35%;
+    --muted-foreground: 0 0% 42%;
     --accent: 0 77% 49%;
+    --accent-bright: 0 90% 58%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
@@ -85,12 +88,64 @@
   }
 }
 
+@keyframes logoRailMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.logo-rail-track {
+  animation-name: logoRailMarquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.logo-rail-viewport:hover .logo-rail-track,
+.logo-rail-viewport:focus-within .logo-rail-track,
+.logo-rail[data-paused="true"] .logo-rail-track,
+.logo-rail[data-visible="false"] .logo-rail-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .logo-rail-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .logo-rail-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .logo-rail-duplicate,
+  .logo-rail-fade,
+  .logo-rail-controls {
+    display: none;
+  }
+
+  .logo-rail-track,
+  .logo-rail-track > div:first-child {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .logo-rail-track > div:first-child > div {
+    width: min(196px, 100%);
   }
 }
 

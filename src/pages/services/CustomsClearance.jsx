@@ -33,7 +33,7 @@ export default function CustomsClearance() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="bg-card border border-border rounded-xl p-6 hover:shadow-md transition-shadow"
+                className="bg-card border border-border/50 rounded-xl p-6 hover:border-accent/25 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
                 <h3 className="font-semibold text-primary mb-2">{f.title}</h3>
@@ -64,7 +64,7 @@ export default function CustomsClearance() {
         <div className="absolute inset-0 bg-primary/70" />
         <div className="relative z-10 h-full flex items-center justify-center text-center px-6">
           <div>
-            <p className="text-red-300 text-xs font-bold uppercase tracking-[0.25em] mb-4">Experienced Brokers</p>
+            <p className="text-accent-bright text-xs font-bold uppercase tracking-[0.25em] mb-4">Experienced Brokers</p>
             <h2 className="text-3xl md:text-4xl font-bold text-white">Cleared. Compliant. On Time.</h2>
             <p className="mt-4 text-white/90 text-base max-w-md mx-auto">
               Coordinated customs clearance across Egypt&apos;s major sea ports and airports.

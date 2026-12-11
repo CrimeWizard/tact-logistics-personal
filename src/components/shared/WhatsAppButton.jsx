@@ -7,13 +7,9 @@ const MOBILE_FORM_ROUTES = new Set(["/quote", "/contact", "/careers"]);
 
 function WhatsAppIcon({ className = "" }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className={className}
-      fill="currentColor"
-    >
-      <path d="M19.05 4.91A9.82 9.82 0 0 0 12.03 2c-5.45 0-9.88 4.43-9.88 9.88 0 1.74.45 3.44 1.31 4.95L2 22l5.31-1.39a9.83 9.83 0 0 0 4.72 1.2h.01c5.45 0 9.88-4.43 9.88-9.88a9.8 9.8 0 0 0-2.87-7.02Zm-7.02 15.23h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.15.83.84-3.07-.2-.31a8.21 8.21 0 0 1-1.27-4.39c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.69 8.25-8.22 8.25Zm4.52-6.17c-.25-.12-1.47-.73-1.69-.82-.23-.08-.39-.12-.56.12-.16.25-.64.82-.78.99-.14.17-.28.19-.53.06-.25-.12-1.04-.38-1.98-1.22a7.33 7.33 0 0 1-1.37-1.69c-.14-.25-.02-.38.11-.51.11-.11.25-.28.37-.42.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.86-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31s-.85.83-.85 2.03.87 2.37.99 2.54c.12.17 1.72 2.63 4.16 3.69.58.25 1.04.4 1.4.51.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.17.21-.58.21-1.08.14-1.18-.06-.1-.22-.17-.47-.29Z" />
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M19.11 17.21c-.29-.15-1.71-.84-1.98-.94-.26-.1-.46-.15-.65.15-.19.29-.75.94-.92 1.13-.17.19-.34.22-.63.07-.29-.15-1.23-.45-2.34-1.45-.86-.77-1.45-1.72-1.62-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.65-1.57-.89-2.15-.23-.56-.47-.49-.65-.5h-.56c-.19 0-.51.07-.77.36-.26.29-1.01.99-1.01 2.41s1.04 2.8 1.18 2.99c.15.19 2.04 3.12 4.95 4.38.69.3 1.23.48 1.65.61.69.22 1.32.19 1.82.12.56-.08 1.71-.7 1.95-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.19-.56-.34Z" />
+      <path d="M16.02 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.8l6.58-1.73a12.74 12.74 0 0 0 6.34 1.68h.01c7.06 0 12.8-5.73 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.71 12.71 0 0 0 16.02 3.2Zm0 23.38h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-3.9 1.02 1.04-3.8-.25-.39a10.56 10.56 0 0 1-1.62-5.68c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.51 3.12a10.55 10.55 0 0 1 3.11 7.52c0 5.86-4.77 10.55-10.73 10.55Z" />
     </svg>
   );
 }
@@ -32,9 +28,9 @@ export default function WhatsAppButton() {
       onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
       className={`${
         hideOnMobileForm ? "hidden sm:inline-flex" : "inline-flex"
-      } fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#1f9d50] text-white shadow-[0_14px_32px_-12px_rgba(31,157,80,0.85)] transition-transform duration-200 hover:scale-105 hover:bg-[#198744] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f9d50] focus-visible:ring-offset-2`}
+      } fixed bottom-5 right-5 z-[60] h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_-16px_rgba(37,211,102,0.9)] transition-transform duration-200 hover:scale-105 hover:bg-[#20ba59] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2`}
     >
-      <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
+      <WhatsAppIcon className="h-7 w-7" />
     </a>
   );
 }

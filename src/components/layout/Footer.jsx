@@ -28,12 +28,12 @@ const accreditationLogos = [
   {
     label: "IATA Accredited",
     src: "/company-logos/IATA/IATA_idhsFWZqbC_2.svg",
-    className: "h-7 sm:h-8",
+    className: "h-9 sm:h-10",
   },
   {
     label: "FIATA Member",
     src: "/company-logos/FIATA_International_Federation_of_Freight_Forwarders_Associations/FIATA_International_Federation_of_Freight_Forwarders_Associations_idIlc3RIIl_1.svg",
-    className: "h-8 sm:h-9",
+    className: "h-9 sm:h-10",
   },
   {
     label: "DF Alliance",
@@ -41,6 +41,9 @@ const accreditationLogos = [
     className: "h-9 sm:h-10",
   },
 ];
+
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=29+Ahmad+Kassem+Gouda+St.+Nasr+City+Cairo+Egypt";
 
 export default function Footer() {
   const socialLinks = [
@@ -63,11 +66,18 @@ export default function Footer() {
       />
 
       {/* Top accent line */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent" aria-hidden="true" />
+      <div
+        className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent"
+        aria-hidden="true"
+      />
 
       {/* Glow orb */}
-      <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-accent/10 rounded-full blur-[150px] pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute top-0 right-0 w-[600px] h-[400px] bg-accent/10 rounded-full blur-[150px] pointer-events-none"
+        aria-hidden="true"
+      />
 
+      {/* Main grid */}
       <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-12 mb-14">
           {/* Brand */}
@@ -93,7 +103,7 @@ export default function Footer() {
                 {
                   icon: MapPin,
                   text: "29 Ahmad Kassem Gouda St., Nasr City, Cairo",
-                  href: "https://maps.google.com/?q=29+Ahmad+Kassem+Gouda+St+Nasr+City+Cairo+Egypt",
+                  href: MAPS_URL,
                   external: true,
                 },
                 {
@@ -122,8 +132,8 @@ export default function Footer() {
                   onClick={onClick}
                   className="flex items-start gap-3 group"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-white/10 group-hover:bg-accent/25 flex items-center justify-center flex-shrink-0 transition-colors mt-0.5">
-                    <Icon className="w-3.5 h-3.5 text-red-300" aria-hidden="true" />
+                  <div className="w-7 h-7 rounded-lg bg-white/10 group-hover:bg-accent/20 flex items-center justify-center flex-shrink-0 transition-colors mt-0.5">
+                    <Icon className="w-3.5 h-3.5 text-accent-bright" aria-hidden="true" />
                   </div>
                   <span className="text-[14px] text-white/80 group-hover:text-white transition-colors leading-snug pt-0.5">
                     {text}
@@ -135,8 +145,8 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-5 flex items-center gap-2">
-              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent-bright mb-5 flex items-center gap-2">
+              <span className="w-3 h-px bg-accent-bright/60" aria-hidden="true" />
               Services
             </h2>
             <ul className="space-y-2.5">
@@ -146,7 +156,7 @@ export default function Footer() {
                     to={link.path}
                     className="group flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors"
                   >
-                    <span className="w-1 h-1 rounded-full bg-red-300/60 group-hover:bg-accent transition-colors flex-shrink-0" aria-hidden="true" />
+                    <span className="w-1 h-1 rounded-full bg-accent/50 group-hover:bg-accent-bright transition-colors flex-shrink-0" aria-hidden="true" />
                     {link.label}
                   </Link>
                 </li>
@@ -156,8 +166,8 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-5 flex items-center gap-2">
-              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent-bright mb-5 flex items-center gap-2">
+              <span className="w-3 h-px bg-accent-bright/60" aria-hidden="true" />
               Company
             </h2>
             <ul className="space-y-2.5">
@@ -167,7 +177,7 @@ export default function Footer() {
                     to={link.path}
                     className="group flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors"
                   >
-                    <span className="w-1 h-1 rounded-full bg-red-300/60 group-hover:bg-accent transition-colors flex-shrink-0" aria-hidden="true" />
+                    <span className="w-1 h-1 rounded-full bg-accent/50 group-hover:bg-accent-bright transition-colors flex-shrink-0" aria-hidden="true" />
                     {link.label}
                   </Link>
                 </li>
@@ -177,31 +187,37 @@ export default function Footer() {
 
           {/* Connect */}
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-5 flex items-center gap-2">
-              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent-bright mb-5 flex items-center gap-2">
+              <span className="w-3 h-px bg-accent-bright/60" aria-hidden="true" />
               Contact Channels
             </h2>
             <div className="space-y-2.5 mb-8">
               {[
                 { label: "Email Us", href: "mailto:operation@tactfreight.com" },
                 { label: "Call Our Team", href: "tel:20240426430" },
-                { label: "Client Portal", href: "https://app.tactfreight.com/login", external: true },
+                {
+                  label: "Tracking",
+                  href: "https://app.tactfreight.com/login",
+                  external: true,
+                  onClick: () => trackEvent("tracking_click", { location: "footer" }),
+                },
               ].map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
+                  onClick={item.onClick}
                   className="group flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors"
                 >
-                  <span className="w-1 h-1 rounded-full bg-red-300/60 group-hover:bg-accent transition-colors flex-shrink-0" aria-hidden="true" />
+                  <span className="w-1 h-1 rounded-full bg-accent/50 group-hover:bg-accent-bright transition-colors flex-shrink-0" aria-hidden="true" />
                   {item.label}
                 </a>
               ))}
             </div>
 
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-4 flex items-center gap-2">
-              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent-bright mb-4 flex items-center gap-2">
+              <span className="w-3 h-px bg-accent-bright/60" aria-hidden="true" />
               Social
             </h2>
             <div className="flex flex-col gap-3 mb-8">
@@ -212,7 +228,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="group inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-white/90 transition-colors hover:border-accent/50 hover:bg-accent/20 hover:text-white"
+                  className="group inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white/85 transition-colors hover:border-accent/40 hover:bg-accent/15 hover:text-white"
                 >
                   <span
                     className={`flex h-10 w-10 items-center justify-center rounded-lg text-white group-hover:scale-105 transition-transform ${
@@ -226,16 +242,16 @@ export default function Footer() {
               ))}
             </div>
 
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-red-300 mb-4 flex items-center gap-2">
-              <span className="w-3 h-px bg-red-300/60" aria-hidden="true" />
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent-bright mb-4 flex items-center gap-2">
+              <span className="w-3 h-px bg-accent-bright/60" aria-hidden="true" />
               Quick Links
             </h2>
             <div className="space-y-2">
-              <Link to="/quote" className="flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors group">
+              <Link to="/quote" className="flex items-center gap-2 text-[15px] text-white/80 hover:text-accent-bright transition-colors group">
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 Request a Quote
               </Link>
-              <Link to="/contact" className="flex items-center gap-2 text-[15px] text-white/80 hover:text-white transition-colors group">
+              <Link to="/contact" className="flex items-center gap-2 text-[15px] text-white/80 hover:text-accent-bright transition-colors group">
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 Contact Our Team
               </Link>
@@ -252,7 +268,7 @@ export default function Footer() {
             {accreditationLogos.map((item) => (
               <span
                 key={item.label}
-                className="inline-flex h-12 items-center justify-center rounded-lg border border-white/15 bg-white px-3 shadow-sm"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-white/10 bg-white px-3 shadow-sm"
                 title={item.label}
               >
                 <img
@@ -263,7 +279,7 @@ export default function Footer() {
                 />
               </span>
             ))}
-            <span className="text-[12px] px-2.5 py-1 rounded-md border border-white/15 text-white/80 font-medium">
+            <span className="text-[12px] px-2.5 py-1 rounded-md border border-white/10 text-white/75 font-medium">
               Cairo, Egypt
             </span>
           </div>

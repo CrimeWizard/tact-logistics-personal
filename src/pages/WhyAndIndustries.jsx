@@ -111,7 +111,7 @@ export default function WhyAndIndustries() {
             {pillars.map((p) => (
               <div
                 key={p.title}
-                className="group grid md:grid-cols-[260px_1fr] bg-card border border-border rounded-2xl overflow-hidden hover:border-accent/25 hover:shadow-lg transition-all duration-300"
+                className="group grid md:grid-cols-[260px_1fr] bg-card border border-border/50 rounded-2xl overflow-hidden hover:border-accent/25 hover:shadow-xl transition-all duration-300"
               >
                 <div className="relative h-44 md:h-full min-h-[176px] overflow-hidden">
                   <img
@@ -146,7 +146,7 @@ export default function WhyAndIndustries() {
             {industries.map((ind) => (
               <div
                 key={ind.title}
-                className="bg-card border border-border rounded-xl p-7 hover:border-accent/25 hover:shadow-md transition-all"
+                className="bg-card border border-border/50 rounded-xl p-7 hover:border-accent/25 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="w-8 h-px bg-accent mb-4" aria-hidden="true" />
                 <h3 className="text-lg font-bold text-primary mb-4">{ind.title}</h3>

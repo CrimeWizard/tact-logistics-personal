@@ -49,7 +49,7 @@ export default function About() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {stats.map((s) => (
                   <div key={s.label} className="text-center">
-                    <div className="text-2xl md:text-3xl font-bold text-red-400 drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]">
+                    <div className="text-2xl md:text-3xl font-bold text-accent-bright drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]">
                       {s.num}
                     </div>
                     <div className="mt-1 text-[11px] font-medium leading-tight uppercase tracking-wider text-white/95">
@@ -96,7 +96,7 @@ export default function About() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/45" />
         <div className="relative z-10 h-full flex items-center justify-center text-center px-6">
           <div>
-            <p className="text-red-300 text-xs font-bold uppercase tracking-[0.25em] mb-4">Our Operations</p>
+            <p className="text-accent-bright text-xs font-bold uppercase tracking-[0.25em] mb-4">Our Operations</p>
             <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight drop-shadow-[0_6px_20px_rgba(0,0,0,0.6)]">
               Every Port.<br />Every Destination.
             </h2>
@@ -160,7 +160,7 @@ export default function About() {
             {values.map((v) => (
               <div
                 key={v.title}
-                className="bg-card border border-border rounded-xl p-6 text-center hover:border-accent/25 hover:shadow-md transition-all"
+                className="bg-card border border-border/50 rounded-xl p-6 text-center hover:border-accent/25 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="w-8 h-px bg-accent mx-auto mb-5" aria-hidden="true" />
                 <h3 className="font-semibold text-primary text-base mb-2">{v.title}</h3>

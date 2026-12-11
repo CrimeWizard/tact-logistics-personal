@@ -33,7 +33,7 @@ export default function RoRo() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="bg-card border border-border rounded-xl p-6 hover:shadow-md transition-shadow"
+                className="bg-card border border-border/50 rounded-xl p-6 hover:border-accent/25 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
                 <h3 className="font-semibold text-primary mb-2">{f.title}</h3>
@@ -63,7 +63,7 @@ export default function RoRo() {
         <div className="absolute inset-0 bg-primary/70" />
         <div className="relative z-10 h-full flex items-center justify-center text-center px-6">
           <div>
-            <p className="text-red-300 text-xs font-bold uppercase tracking-[0.25em] mb-4">Vehicle Specialists</p>
+            <p className="text-accent-bright text-xs font-bold uppercase tracking-[0.25em] mb-4">Vehicle Specialists</p>
             <h2 className="text-3xl md:text-4xl font-bold text-white">Every Wheel. Every Ocean.</h2>
           </div>
         </div>

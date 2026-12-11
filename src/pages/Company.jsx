@@ -66,7 +66,7 @@ export default function Company() {
             title="Backed by Industry Leaders"
             description="Established shipping line relationships supporting reliable sailing schedules and international route coverage."
           />
-          <LogoRail items={shippingLineLogos} />
+          <LogoRail items={shippingLineLogos} duration={42} backgroundTone="background" label="Shipping line partners" />
         </div>
       </section>
 
@@ -82,7 +82,7 @@ export default function Company() {
             {networks.map((n) => (
               <div
                 key={n.name}
-                className="bg-card border border-border rounded-xl p-7 hover:border-accent/25 hover:shadow-lg transition-all"
+                className="bg-card border border-border/50 rounded-xl p-7 hover:border-accent/25 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="flex h-16 items-center justify-start px-1 mb-5">
                   <img
@@ -110,7 +110,7 @@ export default function Company() {
             title="Trusted by Corporate Shippers"
             description="Supporting importers, exporters, manufacturers, and distributors across key Egyptian industries."
           />
-          <LogoRail items={clientLogos} accent />
+          <LogoRail items={clientLogos} duration={36} reverse accent backgroundTone="background" label="Key corporate clients" />
         </div>
       </section>
 

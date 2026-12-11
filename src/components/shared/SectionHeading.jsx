@@ -1,26 +1,40 @@
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function SectionHeading({
   label,
   title,
   description,
   subtitle,
-  centered = true,
   light = false,
+  centered = true,
 }) {
   const bodyText = description ?? subtitle;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className={`mb-14 ${centered ? "text-center" : ""}`}>
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.55 }}
+      className={`mb-14 ${centered ? "text-center" : ""}`}
+    >
       {label && (
         <span
-          className={`inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.22em] mb-4 ${
-            light ? "text-red-300" : "text-red-700"
+          className={`inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.24em] mb-4 ${
+            light ? "text-accent-bright" : "text-accent"
           }`}
         >
-          <span className={`w-5 h-px ${light ? "bg-red-300/70" : "bg-red-700/70"}`} aria-hidden="true" />
+          <span
+            className={`w-5 h-px ${light ? "bg-accent-bright/70" : "bg-accent/70"}`}
+            aria-hidden="true"
+          />
           {label}
-          <span className={`w-5 h-px ${light ? "bg-red-300/70" : "bg-red-700/70"}`} aria-hidden="true" />
+          <span
+            className={`w-5 h-px ${light ? "bg-accent-bright/70" : "bg-accent/70"}`}
+            aria-hidden="true"
+          />
         </span>
       )}
       <h2
@@ -34,11 +48,11 @@ export default function SectionHeading({
         <p
           className={`mt-5 text-lg max-w-2xl leading-relaxed ${
             centered ? "mx-auto" : ""
-          } ${light ? "text-white/80" : "text-muted-foreground"}`}
+          } ${light ? "text-white/75" : "text-muted-foreground"}`}
         >
           {bodyText}
         </p>
       )}
-    </div>
+    </motion.div>
   );
 }

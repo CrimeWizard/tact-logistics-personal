@@ -37,6 +37,7 @@ module.exports = {
   			},
   			accent: {
   				DEFAULT: 'hsl(var(--accent))',
+				bright: 'hsl(var(--accent-bright))',
   				foreground: 'hsl(var(--accent-foreground))'
   			},
   			destructive: {
