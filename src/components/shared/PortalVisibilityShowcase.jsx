@@ -51,8 +51,8 @@ export default function PortalVisibilityShowcase({ compact = false }) {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-12 items-center">
           <Reveal>
-            <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] text-accent-bright mb-3.5">
-              <span className="w-6 h-[2px] bg-accent-bright rounded-full" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] text-red-400 mb-3.5">
+              <span className="w-6 h-[2px] bg-red-400 rounded-full" aria-hidden="true" />
               Tact Tracking Portal
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-[1.12]">
