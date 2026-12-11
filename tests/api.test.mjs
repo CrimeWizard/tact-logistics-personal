@@ -283,7 +283,8 @@ test("Edge configs (_redirects, _headers) and source code hygiene checks pass", 
   const redirects = fs.readFileSync(path.resolve("public/_redirects"), "utf8");
   assert.ok(redirects.startsWith("# "), "_redirects line 1 must be a valid comment");
   assert.ok(!redirects.includes("/services/air-freight /services/air-freight"), "Air Freight loop must be removed");
-  assert.ok(redirects.includes("/* /index.html 200"), "SPA fallback must be preserved");
+  assert.ok(!redirects.includes("/* /index.html 200"), "SSG mode must not use SPA index.html catch-all so static 404.html is served natively");
+  assert.ok(redirects.includes("/about-us /about 301"), "Legacy 301 redirects must be preserved");
 
   const headers = fs.readFileSync(path.resolve("public/_headers"), "utf8");
   for (const required of [
@@ -545,7 +546,7 @@ test("Edge _middleware.js returns actual HTTP 404 for unknown/unapproved routes 
   }
 
   // Unknown routes and unapproved legal draft paths return ACTUAL HTTP 404 + noindex + security headers
-  for (const unknownPath of ["/non-existent-page", "/privacy", "/terms", "/missing-image.png"]) {
+  for (const unknownPath of ["/non-existent-page", "/privacy", "/terms", "/missing-image.png", "/404", "/404.html"]) {
     const res = await edgeMiddleware({
       request: new Request(`https://tactfreight.com${unknownPath}`),
       next: fakeHtmlNext,
@@ -554,5 +555,31 @@ test("Edge _middleware.js returns actual HTTP 404 for unknown/unapproved routes 
     assert.equal(res.headers.get("X-Robots-Tag"), "noindex, nofollow");
     assert.equal(res.headers.get("X-Frame-Options"), "DENY");
   }
-});
 
+  // Trailing slash canonicalization preserves query string with 301
+  const trailingRes = await edgeMiddleware({
+    request: new Request("https://tactfreight.com/quote/?service=sea_freight&origin=Shanghai"),
+    next: fakeHtmlNext,
+  });
+  assert.equal(trailingRes.status, 301);
+  assert.equal(
+    trailingRes.headers.get("Location"),
+    "https://tactfreight.com/quote?service=sea_freight&origin=Shanghai"
+  );
+
+  // Preview *.pages.dev host automatically receives X-Robots-Tag: noindex, nofollow
+  const previewRes = await edgeMiddleware({
+    request: new Request("https://abc123.tact-marketing.pages.dev/services/sea-freight"),
+    next: fakeHtmlNext,
+  });
+  assert.equal(previewRes.status, 200);
+  assert.equal(previewRes.headers.get("X-Robots-Tag"), "noindex, nofollow");
+
+  // Production custom domain does NOT receive X-Robots-Tag: noindex on public routes
+  const prodRes = await edgeMiddleware({
+    request: new Request("https://tactfreight.com/services/sea-freight"),
+    next: fakeHtmlNext,
+  });
+  assert.equal(prodRes.status, 200);
+  assert.equal(prodRes.headers.get("X-Robots-Tag"), null);
+});
