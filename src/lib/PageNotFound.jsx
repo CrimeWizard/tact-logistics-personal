@@ -1,39 +1,44 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Home } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
+import { TRACKING_ENTRY } from "../data/siteConfig";
 
 export default function PageNotFound() {
   return (
-    <section className="py-24 md:py-32 bg-background">
-      <div className="max-w-xl mx-auto px-6 text-center space-y-6">
+    <section className="min-h-[65vh] flex items-center justify-center px-6 py-24 bg-background">
+      <div className="max-w-xl w-full text-center rounded-3xl border border-border bg-white p-10 sm:p-12 shadow-sm">
+        <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-5">
+          <Compass className="w-7 h-7 text-accent" aria-hidden="true" />
+        </div>
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">Error 404</p>
-        <h1 className="text-4xl md:text-5xl font-bold text-primary tracking-tight">
+        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
           Page Not Found
         </h1>
-        <p className="text-base text-muted-foreground leading-relaxed">
-          The page you are looking for may have been moved or does not exist. You can return to the homepage, explore our logistics services, or request a freight quote directly.
+        <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          The page you are looking for may have moved or is no longer available. Use the links below to explore our freight forwarding services, request a quote, or open Tracking.
         </p>
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-accent hover:bg-accent/90 px-6 py-3 text-sm font-bold text-white shadow-md shadow-accent/20 transition-colors"
           >
-            <Home className="w-4 h-4" aria-hidden="true" />
             Back to Home
           </Link>
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-primary hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-background hover:border-accent/40 px-5 py-3 text-sm font-bold text-primary transition-colors"
           >
-            View Services
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            Our Services
           </Link>
-          <Link
-            to="/quote"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-primary hover:bg-muted transition-colors"
+          <a
+            href={TRACKING_ENTRY.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background hover:border-accent/40 px-5 py-3 text-sm font-bold text-primary transition-colors"
           >
-            Request a Quote
-          </Link>
+            {TRACKING_ENTRY.label}
+            <ArrowRight className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

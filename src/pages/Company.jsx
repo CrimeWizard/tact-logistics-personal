@@ -1,90 +1,69 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Globe2 } from "lucide-react";
 import PageHero from "../components/shared/PageHero";
 import LogoRail from "../components/shared/LogoRail";
 import SectionHeading from "../components/shared/SectionHeading";
+import Reveal from "../components/shared/Reveal";
 import CTASection from "../components/home/CTASection";
-import { shippingLineLogos, clientLogos } from "../lib/companyLogos";
+import { clientLogos, shippingLineLogos } from "../lib/companyLogos";
+import { NETWORK_MEMBERSHIPS } from "../data/siteConfig";
 
-const HERO_IMG = "/service-images/partners & clients.jpg";
-
-const networks = [
-  {
-    name: "IATA",
-    full: "International Air Transport Association",
-    logo: "/company-logos/IATA/IATA_idhsFWZqbC_2.svg",
-    desc: "Globally recognized accreditation enabling direct partnerships with airlines for air cargo operations worldwide.",
-  },
-  {
-    name: "FIATA",
-    full: "International Federation of Freight Forwarders Associations",
-    logo: "/company-logos/FIATA_International_Federation_of_Freight_Forwarders_Associations/FIATA_International_Federation_of_Freight_Forwarders_Associations_idIlc3RIIl_1.svg",
-    desc: "Membership in the world's largest freight forwarding network, ensuring adherence to established industry standards.",
-  },
-  {
-    name: "DP World",
-    full: "DP World Global Network",
-    logo: "/company-logos/DP_World/DP_World_idYmx1Uuqx_2.svg",
-    logoClassName: "max-h-12",
-    desc: "Strategic access supporting operations across DP World's international network of ports and logistics hubs.",
-  },
-  {
-    name: "DF Alliance",
-    full: "Digital Freight Alliance",
-    logo: "/company-logos/Digital_Freight_Alliance.png",
-    logoClassName: "max-h-[64px] max-w-full",
-    desc: "Membership in a global digital freight network connecting independent forwarders for wider coverage and collaboration.",
-  },
-  {
-    name: "AllForward",
-    full: "AllForward Global Logistics Network",
-    logo: "/company-logos/All_Forward/All_Forward_idCvYQyRyv_3.png",
-    logoClassName: "max-h-12",
-    desc: "Membership in a curated network of independent freight forwarders, offering global agent coverage and collaborative solutions.",
-  },
-  {
-    name: "Freightnet",
-    full: "Freightnet International",
-    logo: "/company-logos/Freightnet/Freightnet_idpY7kul3W_0.png",
-    desc: "Part of an international network connecting freight forwarders for cross-border logistics coordination.",
-  },
-];
+const HERO_IMG = "/service-images/optimized/partners-clients-hero.webp";
 
 export default function Company() {
   return (
     <>
       <PageHero
-        title="Partners, Networks & Clients"
-        subtitle="The alliances, memberships, and brands that support our global reach."
+        eyebrow="Alliances & Trust"
+        title="Partners, Global Networks & Clients"
+        subtitle="The international shipping lines, freight forwarder federations, and corporate relationships behind Tact Freight's operations."
         image={HERO_IMG}
+        breadcrumb="Partners & Clients"
+        cta={{ label: "Partner With Tact", to: "/contact" }}
       />
 
-      {/* Shipping Line Partners */}
-      <section className="py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* Shipping Line Partners — automatic moving marquee */}
+      <section className="py-20 md:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
-            label="Our Partners"
-            title="Backed by Industry Leaders"
-            description="Established shipping line relationships supporting reliable sailing schedules and international route coverage."
+            label="Ocean Carrier Relationships"
+            title="Backed by Leading Global Shipping Lines"
+            description="Multi-carrier relationships supporting consistent FCL, LCL, and RoRo sailing coverage into Egyptian ports."
           />
-          <LogoRail items={shippingLineLogos} duration={42} backgroundTone="background" label="Shipping line partners" />
+          <div className="rounded-3xl border border-border/80 bg-white p-5 sm:p-8 shadow-sm">
+            <LogoRail
+              items={shippingLineLogos}
+              duration={42}
+              backgroundTone="card"
+              label="Shipping line partners"
+            />
+          </div>
         </div>
       </section>
 
-      {/* Global Networks */}
-      <section className="py-20 bg-muted/40">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* Global Networks & Accreditations */}
+      <section className="py-20 md:py-24 bg-white border-y border-border/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
-            label="Our Networks"
-            title="Globally Connected"
-            description="Our memberships in international logistics networks expand our agent coverage and operational capabilities."
+            label="International Networks"
+            title="Globally Connected Forwarder Affiliations"
+            description="Our memberships across respected global logistics associations extend reliable origin pickup and destination coordination worldwide."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {networks.map((n) => (
-              <div
+            {NETWORK_MEMBERSHIPS.map((n, i) => (
+              <Reveal
                 key={n.name}
-                className="bg-card border border-border/50 rounded-xl p-7 hover:border-accent/25 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                delay={i * 50}
+                className="bg-background/60 border border-border/80 rounded-2xl p-7 hover:bg-white hover:border-accent/30 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
               >
-                <div className="flex h-16 items-center justify-start px-1 mb-5">
+                <div
+                  className={
+                    n.darkBg
+                      ? "inline-flex h-16 items-center justify-start rounded-xl bg-primary px-4 py-2 mb-5 shadow-sm"
+                      : "flex h-16 items-center justify-start px-1 mb-5"
+                  }
+                >
                   <img
                     src={n.logo}
                     alt={`${n.name} logo`}
@@ -93,24 +72,66 @@ export default function Company() {
                     decoding="async"
                   />
                 </div>
-                <h3 className="text-lg font-bold text-primary mb-1">{n.name}</h3>
-                <p className="text-xs text-accent font-medium mb-2">{n.full}</p>
+                <h3 className="text-lg font-extrabold text-primary mb-1">{n.name}</h3>
+                <p className="text-xs text-accent font-bold mb-2.5">{n.full}</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">{n.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Key Clients */}
-      <section className="py-20 bg-background">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* Key Corporate Clients — opposing automatic moving marquee */}
+      <section className="py-20 md:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
-            label="Key Clients"
-            title="Trusted by Corporate Shippers"
-            description="Supporting importers, exporters, manufacturers, and distributors across key Egyptian industries."
+            label="Corporate Shippers"
+            title="Trusted by Industry Leaders"
+            description="Supporting corporate importers, exporters, manufacturers, and distributors across Egypt's core industrial and automotive sectors."
           />
-          <LogoRail items={clientLogos} duration={36} reverse accent backgroundTone="background" label="Key corporate clients" />
+          <div className="rounded-3xl border border-accent/20 bg-gradient-to-br from-accent/5 via-white to-accent/5 p-5 sm:p-8 shadow-sm">
+            <LogoRail
+              items={clientLogos}
+              duration={36}
+              reverse
+              accent
+              backgroundTone="card"
+              label="Key corporate clients"
+            />
+          </div>
+
+          {/* Overseas Agent Collaboration Band */}
+          <Reveal className="mt-14 rounded-3xl bg-primary text-white p-8 sm:p-10 border border-white/10 shadow-xl">
+            <div className="grid md:grid-cols-[1.3fr_0.7fr] gap-6 items-center">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent-bright mb-3">
+                  <Globe2 className="w-4 h-4" aria-hidden="true" />
+                  For International Freight Agents
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  Looking for a Dependable Destination Partner in Egypt?
+                </h3>
+                <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                  We cooperate with overseas forwarders on Egyptian customs clearance, DDU/DAP handoffs, port-to-door delivery, and export routing across Alexandria, Port Said, Damietta, Sokhna, and Cairo Airport.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row md:flex-col gap-3">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent hover:bg-accent/90 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-accent/25 transition-all"
+                >
+                  Connect With Our Agency Desk
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/services/customs-clearance"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 px-6 py-3.5 text-sm font-semibold text-white transition-colors"
+                >
+                  View Egypt Clearance Scope
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

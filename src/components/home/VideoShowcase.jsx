@@ -1,87 +1,83 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import Reveal from "../shared/Reveal";
 
 const highlights = [
   {
     label: "Sea Freight",
-    desc: "Container handling and dependable ocean capacity across major trade lanes.",
+    tag: "FCL · LCL · Reefer",
+    desc: "Ocean capacity connecting Alexandria, Port Said, Damietta, and Ain Sokhna with major global ports.",
     image: "/service-images/optimized/sea-freight-strip.webp",
+    path: "/services/sea-freight",
   },
   {
     label: "Air Freight",
-    desc: "Priority air cargo for time-sensitive shipments and high-value moves.",
+    tag: "Cairo Airport (CAI)",
+    desc: "Priority and consolidated air cargo for urgent industrial parts, electronics, and time-critical launches.",
     image: "/service-images/optimized/air-freight-hero.webp",
+    path: "/services/air-freight",
   },
   {
-    label: "Inland Transport",
-    desc: "Road coverage across Egypt with coordinated door-to-door execution.",
-    image: "/service-images/optimized/inland-transport-hero.webp",
+    label: "Egyptian Customs",
+    tag: "NAFEZA · ACI · CargoX",
+    desc: "Disciplined brokerage preparation, inspection attendance, and transparent 6-stage release visibility.",
+    image: "/service-images/optimized/customs-clearance-strip.webp",
+    path: "/services/customs-clearance",
   },
 ];
 
 export default function VideoShowcase() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <section className="relative py-28 bg-primary overflow-hidden">
-      {/* Subtle grid texture */}
-      <div
-        className="absolute inset-0 opacity-[0.04]"
-        aria-hidden="true"
-        style={{
-          backgroundImage:
-            "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-          backgroundSize: "50px 50px",
-        }}
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-14 text-center"
-        >
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] mb-4 text-accent-bright">
-            <span className="w-4 h-px bg-accent-bright/60" aria-hidden="true" />
-            In Motion
-            <span className="w-4 h-px bg-accent-bright/60" aria-hidden="true" />
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
+    <section className="relative py-20 md:py-24 bg-white border-y border-border/80 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <Reveal className="mb-12 text-center max-w-2xl mx-auto">
+          <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] mb-3.5 text-accent">
+            <span className="w-6 h-[2px] bg-accent rounded-full" aria-hidden="true" />
             Freight In Motion
+            <span className="w-6 h-[2px] bg-accent rounded-full" aria-hidden="true" />
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-primary tracking-tight leading-[1.12]">
+            Synchronized Across Sea, Air &amp; Egyptian Customs
           </h2>
-          <p className="mt-4 text-white/75 text-lg max-w-xl mx-auto">
-            Coordinated sea, air, and inland freight operations connecting Egyptian ports and airports to international trade corridors.
+          <p className="mt-4 text-muted-foreground text-base sm:text-lg leading-relaxed">
+            Every link is coordinated under one Cairo operations desk—keeping vessel arrival, customs release, and final delivery aligned.
           </p>
-        </motion.div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-end">
           {highlights.map((item, i) => (
-            <motion.div
-              key={item.label}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: i * 0.12 }}
-              className="group relative rounded-[28px] overflow-hidden border border-white/10 bg-white/5"
-              style={{ height: i === 1 ? "430px" : "360px" }}
-            >
-              <img
-                src={item.image}
-                alt={item.label}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/30 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-accent/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <div className="w-6 h-px bg-accent mb-3" aria-hidden="true" />
-                <h3 className="text-white font-bold text-[1.65rem] leading-tight">{item.label}</h3>
-                <p className="text-white/80 text-sm mt-2 max-w-[26ch]">{item.desc}</p>
-              </div>
-            </motion.div>
+            <Reveal key={item.label} delay={i * 70}>
+              <Link
+                to={item.path}
+                className={`group relative block rounded-2xl overflow-hidden border border-border/60 bg-primary shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 ${
+                  i === 1 ? "h-[360px] md:h-[420px]" : "h-[340px] md:h-[370px]"
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.label}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1322] via-[#0b1322]/35 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-accent/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute top-4 left-4">
+                  <span className="inline-block rounded-lg bg-[#0b1322]/80 backdrop-blur-sm border border-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-accent-bright">
+                    {item.tag}
+                  </span>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <div className="w-7 h-[2px] bg-accent mb-3 rounded-full" aria-hidden="true" />
+                  <h3 className="text-white font-extrabold text-2xl leading-tight">{item.label}</h3>
+                  <p className="text-slate-200 text-sm mt-2 leading-relaxed">{item.desc}</p>
+                  <span className="inline-flex items-center gap-1.5 mt-4 text-xs font-bold uppercase tracking-[0.14em] text-accent-bright group-hover:text-white transition-colors">
+                    Learn more <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </div>

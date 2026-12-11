@@ -1,164 +1,120 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import PageHero from "../components/shared/PageHero";
 import SectionHeading from "../components/shared/SectionHeading";
+import Reveal from "../components/shared/Reveal";
 import CTASection from "../components/home/CTASection";
+import { ADVANTAGE_PILLARS, INDUSTRY_SECTORS } from "../data/industries";
 
-const HERO_IMG = "/service-images/why us & industries.jpg";
-
-const pillars = [
-  {
-    title: "Supply Chain Simplification",
-    image: "/service-images/supply_chain.jpg",
-    desc: "We break down the complexity of global logistics into a streamlined, single-source solution. From booking to delivery, our integrated approach reduces handoff friction across your supply chain.",
-  },
-  {
-    title: "Professional Credibility",
-    image: "/service-images/professional_credibility.jpg",
-    desc: "With decades of combined experience, our team brings deep industry knowledge and a proven track record built on consistent delivery and transparent communication.",
-  },
-  {
-    title: "Integrated Solutions",
-    image: "/service-images/Integrated Solutions.jpg",
-    desc: "Under one roof: freight forwarding, customs clearance, warehousing, inland transport, and advisory services — supporting coordinated timelines and reduced handling risk.",
-  },
-  {
-    title: "Technology-Enabled Efficiency",
-    image: "/service-images/Technology-Enabled Efficiency.jpg",
-    desc: "We use practical digital tools for shipment milestone visibility, shared documentation, and responsive client reporting to keep operations teams informed.",
-  },
-  {
-    title: "Global Partnerships",
-    image: "/service-images/Global Partnerships.jpg",
-    desc: "Our relationships with major shipping lines and international forwarding networks — including Maersk, CMA CGM, MSC, and Hapag-Lloyd — support global trade-lane coverage.",
-  },
-];
-
-const industries = [
-  {
-    title: "Automotive & Heavy Machinery",
-    points: [
-      "Specialized transport for vehicles via RoRo and containerized shipping",
-      "Heavy machinery logistics for construction and industrial equipment",
-      "Experience handling automotive and spare-parts supply chains in Egypt",
-      "Compliance coordination for automotive import documentation and clearance",
-    ],
-  },
-  {
-    title: "Construction & Infrastructure",
-    points: [
-      "Project cargo for large-scale infrastructure development",
-      "Heavy-lift and out-of-gauge transport solutions",
-      "Multi-modal logistics for construction materials and equipment",
-      "Site delivery coordination and project scheduling",
-    ],
-  },
-  {
-    title: "Retail & Consumer Goods",
-    points: [
-      "High-volume, fast-moving consumer goods logistics",
-      "Warehousing with consolidation and distribution support",
-      "Seasonal surge capacity coordination",
-      "Port-to-warehouse delivery planning",
-    ],
-  },
-  {
-    title: "Pharmaceuticals & Healthcare",
-    points: [
-      "Temperature-sensitive handling coordination for medical equipment and healthcare cargo",
-      "Strict documentation and regulatory preparation",
-      "Priority clearance support for urgent healthcare shipments",
-      "Specialized carrier selection for controlled shipments",
-    ],
-  },
-  {
-    title: "Agriculture & Food Products",
-    points: [
-      "Reefer container services for perishable goods",
-      "Bulk and containerized shipping for agricultural exports",
-      "Phytosanitary documentation and compliance coordination",
-      "Port-to-market cold chain logistics",
-    ],
-  },
-  {
-    title: "Energy & Industrial Projects",
-    points: [
-      "Turnkey logistics for industrial and energy projects",
-      "Heavy-lift transport for turbines, generators, and industrial equipment",
-      "Route surveys and engineering feasibility studies",
-      "On-site delivery coordination with project stakeholders",
-    ],
-  },
-];
+const HERO_IMG = "/service-images/optimized/why-us-hero.webp";
 
 export default function WhyAndIndustries() {
   return (
     <>
       <PageHero
-        title="Why Us & Industries"
-        subtitle="What sets us apart and the sectors we serve."
+        eyebrow="Competitive Edge & Sectors"
+        title="Why Tact Freight & Industries We Serve"
+        subtitle="Operational accountability across Egypt's ports and airports—tailored for automotive, industrial, retail, healthcare, agriculture, and energy supply chains."
         image={HERO_IMG}
+        breadcrumb="Why Us & Industries"
+        cta={{ label: "Request a Quote", to: "/quote" }}
       />
 
-      {/* Why Choose Us */}
-      <section className="py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* Five Operational Pillars */}
+      <section className="py-20 md:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
             label="Our Advantage"
-            title="What Makes Tact Freight Different"
-            description="We coordinate end-to-end freight forwarding and customs clearance built on experience, visibility, and international partnerships."
+            title="What Differentiates Tact Freight in Egypt"
+            description="Combining international carrier networks, experienced Cairo customs brokerage, and live digital Tracking visibility under one accountable team."
           />
+
           <div className="space-y-5">
-            {pillars.map((p) => (
-              <div
-                key={p.title}
-                className="group grid md:grid-cols-[260px_1fr] bg-card border border-border/50 rounded-2xl overflow-hidden hover:border-accent/25 hover:shadow-xl transition-all duration-300"
-              >
-                <div className="relative h-44 md:h-full min-h-[176px] overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-primary/30" />
+            {ADVANTAGE_PILLARS.map((p, i) => (
+              <Reveal key={p.title} delay={i * 45}>
+                <div className="group grid md:grid-cols-[280px_1fr] bg-white border border-border/80 rounded-2xl overflow-hidden shadow-sm hover:border-accent/35 hover:shadow-xl transition-all duration-300">
+                  <div className="relative h-48 md:h-auto min-h-[190px] overflow-hidden bg-primary">
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0b1322]/30" />
+                    <span className="absolute top-4 left-4 w-8 h-8 rounded-lg bg-[#0b1322]/85 border border-white/15 flex items-center justify-center text-xs font-extrabold text-accent-bright tabular-nums">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <div className="p-6 sm:p-8 flex flex-col justify-center">
+                    <div
+                      className="w-8 h-[2px] bg-accent mb-4 group-hover:w-14 transition-all duration-300 rounded-full"
+                      aria-hidden="true"
+                    />
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-primary mb-2.5 group-hover:text-accent transition-colors">
+                      {p.title}
+                    </h3>
+                    <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-3xl">
+                      {p.desc}
+                    </p>
+                  </div>
                 </div>
-                <div className="p-7 flex flex-col justify-center">
-                  <div className="w-8 h-px bg-accent mb-4 group-hover:w-14 transition-all duration-300" aria-hidden="true" />
-                  <h3 className="text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">{p.title}</h3>
-                  <p className="text-[15px] text-muted-foreground leading-relaxed">{p.desc}</p>
-                </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Industries */}
-      <section className="py-20 bg-muted/40">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* Modular Industry Sectors Grid (Ready for Phase 4 Vertical Expansion) */}
+      <section className="py-20 md:py-24 bg-white border-t border-border/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionHeading
-            label="Industry Expertise"
-            title="Sector-Specific Solutions"
-            description="Tailored logistics coordination addressing the operational and compliance requirements of diverse industries."
+            label="Sector Capabilities"
+            title="Industry-Specific Logistics Experience"
+            description="Practical shipping and Egyptian customs execution adapted to the regulatory, equipment, and timing realities of each sector."
           />
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {industries.map((ind) => (
-              <div
-                key={ind.title}
-                className="bg-card border border-border/50 rounded-xl p-7 hover:border-accent/25 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+            {INDUSTRY_SECTORS.map((ind, i) => (
+              <Reveal
+                key={ind.slug}
+                delay={i * 50}
+                className="flex flex-col bg-background/60 border border-border/80 rounded-2xl p-6 sm:p-8 hover:bg-white hover:border-accent/30 hover:shadow-xl transition-all duration-300"
               >
-                <div className="w-8 h-px bg-accent mb-4" aria-hidden="true" />
-                <h3 className="text-lg font-bold text-primary mb-4">{ind.title}</h3>
-                <ul className="space-y-2">
+                <div className="w-8 h-[3px] bg-accent rounded-full mb-4" aria-hidden="true" />
+                <h3 className="text-xl font-extrabold text-primary mb-2">{ind.title}</h3>
+                <p className="text-sm text-muted-foreground mb-5 leading-relaxed">{ind.summary}</p>
+
+                <ul className="space-y-2.5 mb-6 flex-1">
                   {ind.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2 text-[15px] text-muted-foreground">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" aria-hidden="true" />
+                    <li key={point} className="flex items-start gap-2.5 text-sm text-primary/90">
+                      <CheckCircle2 className="w-4 h-4 text-accent mt-0.5 shrink-0" aria-hidden="true" />
                       <span className="leading-relaxed">{point}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+
+                <div className="pt-4 border-t border-border/80 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-2">
+                    {ind.relatedServices.map((rel) => (
+                      <Link
+                        key={rel.path}
+                        to={rel.path}
+                        className="rounded-lg bg-white border border-border hover:border-accent/40 px-2.5 py-1 text-xs font-bold text-primary hover:text-accent transition-colors"
+                      >
+                        {rel.label}
+                      </Link>
+                    ))}
+                  </div>
+                  <Link
+                    to="/quote"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:underline shrink-0"
+                  >
+                    Discuss cargo <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

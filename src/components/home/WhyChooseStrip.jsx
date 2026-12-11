@@ -1,91 +1,92 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import Reveal from "../shared/Reveal";
 
 const FEATURE_IMAGE = "/service-images/optimized/sea-freight-gallery-1.webp";
 
 const pillars = [
-  { title: "Supply Chain Simplification", desc: "We streamline complex logistics into a single, cohesive operation." },
-  { title: "Professional Credibility", desc: "Decades of experience with a reputation built on trust and delivery." },
-  { title: "Integrated Solutions", desc: "From port to warehouse, every touchpoint managed under one roof." },
-  { title: "Technology-Enabled", desc: "Digital shipment visibility, shared documentation, and responsive reporting." },
-  { title: "Global Partnerships", desc: "Strategic alliances with leading international shipping lines and freight networks." },
+  {
+    num: "01",
+    title: "Supply Chain Simplification",
+    desc: "Single-point coordination uniting international freight, Egyptian customs brokerage, and final road delivery.",
+  },
+  {
+    num: "02",
+    title: "Established Local Credibility",
+    desc: "Decades of Cairo and port-side experience built on long-term corporate trust and regulatory discipline.",
+  },
+  {
+    num: "03",
+    title: "Integrated Port-to-Door Execution",
+    desc: "From vessel discharge and Delivery Order to NAFEZA release, warehousing, and factory receipt.",
+  },
+  {
+    num: "04",
+    title: "Live Digital Visibility",
+    desc: "Authenticated Tracking access to 6-stage clearance milestones, shared documents, and bilingual EN/AR statements.",
+  },
+  {
+    num: "05",
+    title: "Global Carrier & Agent Alliances",
+    desc: "Established ocean carrier relationships plus IATA, FIATA, DP World, DF Alliance, AllForward, and Freightnet networks.",
+  },
 ];
 
 export default function WhyChooseStrip() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section className="py-0 bg-background overflow-hidden">
-      <div className="grid lg:grid-cols-2 min-h-[520px]">
-        {/* Left: freight image with original brighter left-to-right fade */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65 }}
-          className="relative overflow-hidden"
-        >
+      <div className="grid lg:grid-cols-2 min-h-[540px]">
+        {/* Left: vibrant maritime photography */}
+        <Reveal className="relative overflow-hidden min-h-[380px]">
           <img
             src={FEATURE_IMAGE}
-            alt="Container vessel and port cargo operations"
+            alt="Container vessel and Egyptian port cargo handling"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover min-h-[400px]"
+            className="w-full h-full object-cover min-h-[380px]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/40 to-transparent" />
-          <div className="absolute inset-0 flex flex-col justify-end p-10">
-            <motion.span
-              initial={prefersReducedMotion ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-accent-bright text-xs font-bold uppercase tracking-[0.2em] mb-3"
-            >
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1322]/85 via-[#0b1322]/45 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1322]/85 via-transparent to-transparent" />
+          <div className="absolute inset-0 flex flex-col justify-end p-8 sm:p-12">
+            <span className="inline-flex items-center gap-2 text-accent-bright text-xs font-bold uppercase tracking-[0.22em] mb-3">
+              <span className="w-5 h-[2px] bg-accent-bright rounded-full" aria-hidden="true" />
               Why Tact Freight
-            </motion.span>
-            <motion.h2
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="text-3xl md:text-4xl font-bold text-white leading-tight"
-            >
-              Built on Five<br />Pillars of Excellence
-            </motion.h2>
-            <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="mt-3 text-white/80 text-base max-w-xs"
-            >
-              Expertise, technology, and global reach — delivered as a single solution.
-            </motion.p>
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight max-w-md">
+              Built on Five Pillars of Operational Accountability
+            </h2>
+            <p className="mt-3 text-slate-200 text-base max-w-sm leading-relaxed">
+              Local Egyptian customs depth, international reach, and transparent digital reporting—delivered under one roof.
+            </p>
+            <div className="mt-6">
+              <Link
+                to="/why-us"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-white hover:text-accent-bright transition-colors"
+              >
+                Explore Industries We Serve
+                <ArrowRight className="w-4 h-4 text-accent-bright group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        </motion.div>
+        </Reveal>
 
-        {/* Right: pillars grid with animated accent lines */}
-        <div className="bg-primary grid grid-cols-1 sm:grid-cols-2 gap-px border-t lg:border-t-0 border-white/10">
+        {/* Right: structured five-pillar architectural grid */}
+        <div className="bg-primary grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10">
           {pillars.map((p, i) => (
-            <motion.div
+            <div
               key={p.title}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className={`p-8 bg-primary hover:bg-white/5 transition-colors cursor-default ${i === 4 ? "sm:col-span-2" : ""}`}
+              className={`p-7 sm:p-8 bg-primary hover:bg-[#111c30] transition-colors ${
+                i === 4 ? "sm:col-span-2" : ""
+              }`}
             >
-              <motion.div
-                initial={prefersReducedMotion ? false : { width: 0 }}
-                whileInView={{ width: 24 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 + 0.15 }}
-                className="h-px bg-accent mb-4"
-                aria-hidden="true"
-              />
-              <h3 className="text-white font-semibold text-base mb-1.5">{p.title}</h3>
-              <p className="text-white/75 text-sm leading-relaxed">{p.desc}</p>
-            </motion.div>
+              <div className="flex items-center justify-between mb-3.5">
+                <span className="w-7 h-[2px] bg-accent rounded-full" aria-hidden="true" />
+                <span className="text-xs font-bold text-slate-400 tabular-nums">{p.num}</span>
+              </div>
+              <h3 className="text-white font-bold text-base mb-2">{p.title}</h3>
+              <p className="text-slate-300 text-sm leading-relaxed">{p.desc}</p>
+            </div>
           ))}
         </div>
       </div>

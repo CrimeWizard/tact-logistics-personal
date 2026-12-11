@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import Reveal from "./Reveal";
 
 export default function SectionHeading({
   label,
@@ -8,37 +8,33 @@ export default function SectionHeading({
   subtitle,
   light = false,
   centered = true,
+  className = "",
 }) {
   const bodyText = description ?? subtitle;
-  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.55 }}
-      className={`mb-14 ${centered ? "text-center" : ""}`}
-    >
+    <Reveal className={`mb-12 md:mb-14 ${centered ? "text-center" : ""} ${className}`}>
       {label && (
         <span
-          className={`inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.24em] mb-4 ${
-            light ? "text-accent-bright" : "text-accent"
+          className={`inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] mb-3.5 ${
+            light ? "text-accent-bright" : "text-[#c41717]"
           }`}
         >
           <span
-            className={`w-5 h-px ${light ? "bg-accent-bright/70" : "bg-accent/70"}`}
+            className={`w-6 h-[2px] rounded-full ${light ? "bg-accent-bright" : "bg-accent"}`}
             aria-hidden="true"
           />
           {label}
-          <span
-            className={`w-5 h-px ${light ? "bg-accent-bright/70" : "bg-accent/70"}`}
-            aria-hidden="true"
-          />
+          {centered && (
+            <span
+              className={`w-6 h-[2px] rounded-full ${light ? "bg-accent-bright" : "bg-accent"}`}
+              aria-hidden="true"
+            />
+          )}
         </span>
       )}
       <h2
-        className={`text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight ${
+        className={`text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.12] text-balance ${
           light ? "text-white" : "text-primary"
         }`}
       >
@@ -46,13 +42,13 @@ export default function SectionHeading({
       </h2>
       {bodyText && (
         <p
-          className={`mt-5 text-lg max-w-2xl leading-relaxed ${
+          className={`mt-4 text-base sm:text-lg max-w-2xl leading-relaxed ${
             centered ? "mx-auto" : ""
-          } ${light ? "text-white/75" : "text-muted-foreground"}`}
+          } ${light ? "text-slate-300" : "text-muted-foreground"}`}
         >
           {bodyText}
         </p>
       )}
-    </motion.div>
+    </Reveal>
   );
 }

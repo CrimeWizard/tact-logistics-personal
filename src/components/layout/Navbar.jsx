@@ -1,21 +1,34 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
-  Menu, X, ChevronDown,
-  Ship, Plane, Truck, FileCheck, Warehouse, Cog, CarFront, MessageSquare, ArrowRight,
+  Menu,
+  X,
+  ChevronDown,
+  Ship,
+  Plane,
+  Truck,
+  FileCheck,
+  Warehouse,
+  Cog,
+  CarFront,
+  MessageSquare,
+  ArrowRight,
+  Phone,
+  Mail,
+  MapPin,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { CONTACT_INFO, TRACKING_ENTRY } from "../../data/siteConfig";
 import { trackEvent } from "../../lib/analytics";
 
 const serviceItems = [
-  { icon: Ship, label: "Sea Freight", path: "/services/sea-freight", desc: "FCL, LCL & oversized cargo" },
+  { icon: Ship, label: "Sea Freight", path: "/services/sea-freight", desc: "FCL, LCL & oversized ocean cargo" },
   { icon: Plane, label: "Air Freight", path: "/services/air-freight", desc: "Express & consolidated air cargo" },
-  { icon: Truck, label: "Inland Transport", path: "/services/inland-transport", desc: "Nationwide trucking & coordination" },
-  { icon: FileCheck, label: "Customs Clearance", path: "/services/customs-clearance", desc: "Compliance & port clearance" },
-  { icon: Warehouse, label: "Warehousing", path: "/services/warehousing", desc: "Bonded storage & distribution" },
-  { icon: Cog, label: "Project Logistics", path: "/services/project-logistics", desc: "Heavy-lift & complex cargo" },
-  { icon: CarFront, label: "RoRo Services", path: "/services/roro", desc: "Vehicles & rolling equipment" },
-  { icon: MessageSquare, label: "Consultancy", path: "/services/consultancy", desc: "Trade advisory & compliance" },
+  { icon: FileCheck, label: "Customs Clearance", path: "/services/customs-clearance", desc: "NAFEZA, ACI & port brokerage" },
+  { icon: Truck, label: "Inland Transport", path: "/services/inland-transport", desc: "Port-to-door trucking in Egypt" },
+  { icon: Warehouse, label: "Warehousing", path: "/services/warehousing", desc: "Storage, consolidation & distribution" },
+  { icon: Cog, label: "Project Logistics", path: "/services/project-logistics", desc: "Heavy-lift & out-of-gauge cargo" },
+  { icon: CarFront, label: "RoRo Services", path: "/services/roro", desc: "Vehicles & rolling machinery" },
+  { icon: MessageSquare, label: "Consultancy", path: "/services/consultancy", desc: "Trade compliance & advisory" },
 ];
 
 const navLinks = [
@@ -38,7 +51,7 @@ export default function Navbar() {
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 18);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -75,32 +88,70 @@ export default function Navbar() {
   };
 
   return (
-    <header>
+    <header className="sticky top-0 z-50">
+      {/* Slim Desktop Enterprise Utility Strip */}
+      <div className="hidden lg:block bg-primary text-slate-300 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-2 text-slate-300 truncate">
+            <MapPin className="w-3.5 h-3.5 text-accent-bright shrink-0" aria-hidden="true" />
+            <span className="truncate">
+              Cairo HQ · Alexandria · Port Said · Damietta · Ain Sokhna · Cairo Airport
+            </span>
+          </div>
+          <div className="flex items-center gap-5 shrink-0">
+            <a
+              href={CONTACT_INFO.phoneHref}
+              onClick={() => trackEvent("phone_click", { location: "header_utility" })}
+              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors tabular-nums"
+            >
+              <Phone className="w-3 h-3 text-accent-bright" aria-hidden="true" />
+              {CONTACT_INFO.phoneDisplay}
+            </a>
+            <a
+              href={CONTACT_INFO.emailHref}
+              onClick={() => trackEvent("email_click", { location: "header_utility" })}
+              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
+            >
+              <Mail className="w-3 h-3 text-accent-bright" aria-hidden="true" />
+              {CONTACT_INFO.email}
+            </a>
+            <Link
+              to="/quote"
+              className="font-semibold text-accent-bright hover:text-white transition-colors inline-flex items-center gap-1"
+            >
+              Request a Quote
+              <ArrowRight className="w-3 h-3" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Primary Navbar */}
       <nav
         aria-label="Primary navigation"
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`transition-all duration-300 ${
           scrolled
-            ? "bg-card/95 backdrop-blur-xl shadow-lg shadow-black/25 border-b border-border"
-            : "bg-card border-b border-border"
+            ? "bg-white/95 backdrop-blur-xl shadow-lg shadow-primary/10 border-b border-border"
+            : "bg-white border-b border-border/80"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 xl:gap-4 h-16">
-          {/* Logo */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 xl:gap-4 h-16 sm:h-[70px]">
+          {/* Official Tact Freight Wide Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md"
+            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md"
           >
             <img
               src="/Tact Freight - Logo - Wide - 3.png"
               alt="Tact Freight — Home"
               width="2000"
               height="486"
-              className="h-9 sm:h-10 lg:h-10 xl:h-12 w-auto max-w-[clamp(110px,38vw,160px)] sm:max-w-[205px] xl:max-w-none object-contain"
+              className="h-8 sm:h-10 xl:h-11 w-auto max-w-[144px] sm:max-w-[188px] xl:max-w-[216px] object-contain"
             />
           </Link>
 
-          {/* Desktop nav links — visible from lg (1024px) upwards with original labels */}
-          <div className="hidden lg:flex items-center gap-0">
+          {/* Desktop nav links — clean single line from lg (1024px+) */}
+          <div className="hidden lg:flex items-center gap-0.5">
             {navLinks.map((link) =>
               link.children ? (
                 <div
@@ -122,10 +173,10 @@ export default function Navbar() {
                 >
                   <button
                     type="button"
-                    className={`flex items-center gap-1 px-2 xl:px-3.5 py-2 text-[13px] xl:text-[14px] font-medium transition-colors rounded-md whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
+                    className={`flex items-center gap-1 px-2 xl:px-3 py-2 text-[13px] xl:text-[14px] font-semibold transition-colors rounded-lg whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
                       isActive("/services")
-                        ? "text-accent"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "text-accent bg-accent/5"
+                        : "text-slate-700 hover:text-primary hover:bg-muted/70"
                     }`}
                     aria-haspopup="menu"
                     aria-expanded={servicesOpen}
@@ -144,96 +195,105 @@ export default function Navbar() {
                     />
                   </button>
 
-                  <AnimatePresence>
-                    {servicesOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 8 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[540px] bg-white rounded-2xl shadow-2xl shadow-black/20 border border-border/40 overflow-hidden z-50"
-                      >
-                        <div className="bg-muted/50 px-5 py-3 border-b border-border/50 flex items-center justify-between">
-                          <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                            Our Services
+                  {servicesOpen && (
+                    <div
+                      role="menu"
+                      className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 w-[560px] z-50"
+                    >
+                      <div className="bg-white rounded-2xl shadow-2xl shadow-primary/20 border border-border overflow-hidden">
+                        <div className="bg-background px-5 py-3 border-b border-border flex items-center justify-between">
+                          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                            End-to-End Logistics Services
                           </span>
                           <Link
                             to="/services"
-                            className="text-xs font-semibold text-accent hover:underline flex items-center gap-1"
+                            className="text-xs font-bold text-accent hover:underline flex items-center gap-1"
                           >
-                            View all <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                            All Services <ArrowRight className="w-3 h-3" aria-hidden="true" />
                           </Link>
                         </div>
-                        <div className="grid grid-cols-2 gap-px bg-border/20 p-3">
+                        <div className="grid grid-cols-2 gap-1 p-3">
                           {link.children.map((child) => (
                             <Link
                               key={child.path}
                               to={child.path}
-                              className="flex items-start gap-3 px-3 py-3 rounded-xl hover:bg-accent/5 transition-colors group/item bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+                              role="menuitem"
+                              className="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-accent/5 transition-colors group/item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
                             >
-                              <div className="w-8 h-8 rounded-lg bg-primary/5 border border-border/50 flex items-center justify-center flex-shrink-0 group-hover/item:bg-accent/10 group-hover/item:border-accent/25 transition-all mt-0.5">
-                                <child.icon className="w-4 h-4 text-accent/80 group-hover/item:text-accent" aria-hidden="true" />
+                              <div className="w-8 h-8 rounded-lg bg-background border border-border flex items-center justify-center flex-shrink-0 group-hover/item:bg-accent group-hover/item:border-accent transition-colors mt-0.5">
+                                <child.icon
+                                  className="w-4 h-4 text-accent group-hover/item:text-white transition-colors"
+                                  aria-hidden="true"
+                                />
                               </div>
                               <div>
-                                <div className="text-sm font-semibold text-foreground group-hover/item:text-accent transition-colors leading-tight">
+                                <div className="text-sm font-bold text-primary group-hover/item:text-accent transition-colors leading-tight">
                                   {child.label}
                                 </div>
-                                <div className="text-[11px] text-muted-foreground mt-0.5">{child.desc}</div>
+                                <div className="text-xs text-muted-foreground mt-0.5">{child.desc}</div>
                               </div>
                             </Link>
                           ))}
                         </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                        <div className="bg-primary px-5 py-3 flex items-center justify-between text-xs text-slate-200">
+                          <span>Not sure which transport mode fits your cargo?</span>
+                          <Link
+                            to="/quote"
+                            className="font-bold text-accent-bright hover:text-white inline-flex items-center gap-1"
+                          >
+                            Request a Quote <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`relative px-2 xl:px-3.5 py-2 text-[13px] xl:text-[14px] font-medium rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
+                  className={`relative px-2 xl:px-3 py-2 text-[13px] xl:text-[14px] font-semibold rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
                     isActive(link.path)
                       ? "text-accent"
-                      : "text-muted-foreground hover:text-foreground"
+                      : "text-slate-700 hover:text-primary hover:bg-muted/70"
                   }`}
                 >
                   {link.label}
                   {isActive(link.path) && (
-                    <span className="absolute bottom-0 left-2 right-2 xl:left-3 xl:right-3 h-0.5 bg-accent rounded-full" />
+                    <span className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-accent rounded-full" />
                   )}
                 </Link>
               )
             )}
           </div>
 
-          {/* Original Tracking CTA + accessible mobile toggle */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {/* Right Action Cluster: Complementary Quote + PROTECTED Tracking Entry Point */}
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              to="/quote"
+              className="hidden xl:inline-flex items-center gap-1.5 rounded-lg border border-border bg-background hover:border-accent/40 hover:bg-white px-3.5 py-2 text-[13px] font-bold text-primary transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+            >
+              Get a Quote
+            </Link>
+
+            {/* PROTECTED UI REQUIREMENT: Exact visible label "Tracking" -> https://app.tactfreight.com/login */}
             <a
-              href="https://app.tactfreight.com/login"
+              href={TRACKING_ENTRY.href}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent("tracking_click", { location: "header_mobile" })}
-              className="lg:hidden inline-flex items-center gap-1.5 bg-accent hover:bg-accent/90 text-white px-3 py-2 rounded-lg text-[13px] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+              onClick={() => trackEvent("tracking_click", { location: "header_primary" })}
+              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent/90 text-white px-3.5 sm:px-4 xl:px-5 py-2 sm:py-2.5 rounded-lg text-[13px] xl:text-[14px] font-bold shadow-md shadow-accent/25 transition-all hover:shadow-lg hover:shadow-accent/35 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-1"
             >
-              Tracking
+              {TRACKING_ENTRY.label}
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
-            <a
-              href="https://app.tactfreight.com/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("tracking_click", { location: "header_desktop" })}
-              className="hidden lg:inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-4 xl:px-5 py-2.5 rounded-lg text-[13px] xl:text-[14px] font-semibold transition-all hover:shadow-lg hover:shadow-accent/30 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-            >
-              Tracking
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+
             <button
               type="button"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
-              className="lg:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+              className="lg:hidden p-2 rounded-lg text-primary hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
               onClick={() => setMobileOpen((open) => !open)}
             >
               {mobileOpen ? (
@@ -245,92 +305,93 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile menu */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              id="mobile-navigation-drawer"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="lg:hidden overflow-hidden border-t border-border"
-            >
-              <div className="bg-card px-4 py-4 space-y-0.5 max-h-[80vh] overflow-y-auto">
-                {navLinks.map((link) => (
-                  <React.Fragment key={link.label}>
-                    {link.children ? (
-                      <div>
-                        <button
-                          type="button"
-                          aria-expanded={mobileServicesOpen}
-                          onClick={() => setMobileServicesOpen((open) => !open)}
-                          className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-                        >
-                          {link.label}
-                          <ChevronDown
-                            aria-hidden="true"
-                            className={`w-4 h-4 transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`}
-                          />
-                        </button>
-                        <AnimatePresence>
-                          {mobileServicesOpen && (
-                            <motion.div
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: "auto" }}
-                              exit={{ opacity: 0, height: 0 }}
-                              className="overflow-hidden ml-3 border-l border-accent/30 pl-3 mt-1 space-y-0.5"
-                            >
-                              <Link
-                                to="/services"
-                                className="block px-2 py-2 text-sm font-semibold text-accent rounded-lg hover:bg-muted"
-                              >
-                                All Services Overview
-                              </Link>
-                              {link.children.map((child) => (
-                                <Link
-                                  key={child.path}
-                                  to={child.path}
-                                  className="flex items-center gap-2.5 px-2 py-2 text-sm text-muted-foreground hover:text-accent rounded-lg hover:bg-muted transition-colors"
-                                >
-                                  <child.icon className="w-4 h-4 text-accent/70" aria-hidden="true" />
-                                  {child.label}
-                                </Link>
-                              ))}
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    ) : (
-                      <Link
-                        to={link.path}
-                        className={`block px-3 py-2.5 text-sm font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
-                          isActive(link.path)
-                            ? "text-accent bg-accent/10"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                        }`}
+        {/* Pure-CSS Mobile Navigation Drawer */}
+        <div
+          id="mobile-navigation-drawer"
+          className="lg:hidden accordion-content border-t border-border/80 bg-white"
+          data-open={mobileOpen ? "true" : "false"}
+        >
+          <div>
+            <div className="px-4 py-4 space-y-1 max-h-[82vh] overflow-y-auto">
+              {navLinks.map((link) => (
+                <React.Fragment key={link.label}>
+                  {link.children ? (
+                    <div>
+                      <button
+                        type="button"
+                        aria-expanded={mobileServicesOpen}
+                        onClick={() => setMobileServicesOpen((open) => !open)}
+                        className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-primary rounded-lg hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
                       >
                         {link.label}
-                      </Link>
-                    )}
-                  </React.Fragment>
-                ))}
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={`w-4 h-4 text-accent transition-transform duration-200 ${
+                            mobileServicesOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      <div
+                        className="accordion-content"
+                        data-open={mobileServicesOpen ? "true" : "false"}
+                      >
+                        <div>
+                          <div className="ml-3 border-l-2 border-accent/25 pl-3 py-1 space-y-0.5">
+                            <Link
+                              to="/services"
+                              className="block px-2.5 py-2 text-sm font-bold text-accent rounded-lg hover:bg-muted"
+                            >
+                              All Services Overview
+                            </Link>
+                            {link.children.map((child) => (
+                              <Link
+                                key={child.path}
+                                to={child.path}
+                                className="flex items-center gap-2.5 px-2.5 py-2 text-sm text-muted-foreground hover:text-accent rounded-lg hover:bg-muted transition-colors"
+                              >
+                                <child.icon className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                                {child.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <Link
+                      to={link.path}
+                      className={`block px-3 py-2.5 text-sm font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
+                        isActive(link.path)
+                          ? "text-accent bg-accent/10"
+                          : "text-primary hover:bg-muted"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </React.Fragment>
+              ))}
 
-                <div className="pt-3 mt-2 border-t border-border">
-                  <a
-                    href="https://app.tactfreight.com/login"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("tracking_click", { location: "header_mobile_drawer" })}
-                    className="flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white py-3 rounded-xl font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-                  >
-                    Tracking <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
-                </div>
+              <div className="pt-3 mt-3 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <Link
+                  to="/quote"
+                  className="flex items-center justify-center gap-2 border border-border bg-background hover:bg-muted text-primary py-3 rounded-xl font-bold text-sm transition-colors"
+                >
+                  Request a Quote <ArrowRight className="w-4 h-4 text-accent" aria-hidden="true" />
+                </Link>
+                <a
+                  href={TRACKING_ENTRY.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("tracking_click", { location: "header_mobile_drawer" })}
+                  className="flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white py-3 rounded-xl font-bold text-sm shadow-md shadow-accent/20 transition-colors"
+                >
+                  {TRACKING_ENTRY.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+          </div>
+        </div>
       </nav>
     </header>
   );
